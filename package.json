@@ -1,7 +1,7 @@
 {
   "name": "rubis-burger",
   "type": "module",
-  "version": "1.0.3",
+  "version": "1.0.5",
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
@@ -10,7 +10,6 @@
   },
   "dependencies": {
     "@astrojs/check": "^0.9.8",
-    "@astrojs/node": "^9.0.0",
     "@astrojs/tailwind": "^5.1.0",
     "@astrojs/vercel": "^10.0.1",
     "@tailwindcss/vite": "^4.0.0",
