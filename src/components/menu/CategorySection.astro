@@ -1,0 +1,45 @@
+---
+// src/components/menu/CategorySection.astro
+// S — Solo renderiza una sección de categoría con su grilla de cards
+
+import MenuCard from './MenuCard.astro';
+import type { MenuByCategory } from '@core/use-cases/GetMenuUseCase';
+
+interface Props {
+  section: MenuByCategory;
+}
+
+const { section } = Astro.props;
+---
+
+<!-- WCAG 1.3.1: section con aria-labelledby apuntando al título -->
+<section
+  class="mb-14"
+  aria-labelledby={`category-${section.category.toLowerCase().replace(/\s+/g, '-')}`}
+>
+  <!-- Título de categoría -->
+  <div class="flex items-center gap-4 mb-6">
+    <h2
+      id={`category-${section.category.toLowerCase().replace(/\s+/g, '-')}`}
+      class="font-condensed font-black text-xs uppercase tracking-[0.4em] text-[#D4A017]"
+    >
+      {section.category}
+    </h2>
+    <!-- Línea decorativa — aria-hidden para no confundir lectores -->
+    <div class="flex-1 h-px bg-[#D4A017]/20" aria-hidden="true" />
+  </div>
+
+  <!-- Grid de cards — CSS Grid auto-responsive -->
+  <!-- WCAG 1.3.1: list semántica para grupos de items -->
+  <ul
+    class="grid grid-cols-1 sm:grid-cols-2 gap-4 list-none"
+    role="list"
+    aria-label={`Items de ${section.category}`}
+  >
+    {section.items.map((item) => (
+      <li class:list={[item.featured && 'col-span-full sm:col-span-2']}>
+        <MenuCard item={item} />
+      </li>
+    ))}
+  </ul>
+</section>

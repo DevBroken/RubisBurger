@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- Fondo circular verde oscuro -->
+  <circle cx="50" cy="50" r="50" fill="#1B3A2D"/>
+  <!-- Hamburguesa simplificada -->
+  <rect x="22" y="34" width="56" height="9" rx="4.5" fill="#D4A017"/>
+  <rect x="26" y="47" width="48" height="6" rx="3" fill="#F5E6C0"/>
+  <rect x="22" y="57" width="56" height="9" rx="4.5" fill="#D4A017"/>
+  <!-- Sésamo -->
+  <circle cx="38" cy="38.5" r="2.5" fill="#1B3A2D"/>
+  <circle cx="50" cy="37" r="2.5" fill="#1B3A2D"/>
+  <circle cx="62" cy="38.5" r="2.5" fill="#1B3A2D"/>
+</svg>

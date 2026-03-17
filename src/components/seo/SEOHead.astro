@@ -1,0 +1,94 @@
+---
+// src/components/seo/SEOHead.astro
+// S — Solo responsable del SEO / meta del <head>
+// Cumple: Open Graph, Twitter Cards, Schema.org (JSON-LD), canonical
+
+interface Props {
+  title:       string;
+  description: string;
+  canonical?:  string;
+  image?:      string;
+  type?:       'website' | 'article';
+  noindex?:    boolean;
+  // Schema.org Restaurant data (solo en la página principal)
+  restaurant?: {
+    name:       string;
+    address:    string;
+    telephone:  string;
+    instagram:  string;
+    servesCuisine: string;
+  };
+}
+
+const {
+  title,
+  description,
+  canonical = Astro.url.href,
+  image     = '/og-image.jpg',
+  type      = 'website',
+  noindex   = false,
+  restaurant,
+} = Astro.props;
+
+const siteName  = 'Rubis Hamburguesas';
+const fullTitle = title.includes(siteName) ? title : `${title} | ${siteName}`;
+const absImage  = image.startsWith('http') ? image : new URL(image, Astro.site).href;
+
+// Schema.org — Restaurant (rich results en Google)
+const restaurantSchema = restaurant ? {
+  '@context':       'https://schema.org',
+  '@type':          'Restaurant',
+  name:             restaurant.name,
+  description,
+  servesCuisine:    restaurant.servesCuisine,
+  address: {
+    '@type':          'PostalAddress',
+    streetAddress:    restaurant.address,
+    addressCountry:   'AR',
+  },
+  telephone:         restaurant.telephone,
+  sameAs: [
+    `https://www.instagram.com/${restaurant.instagram}/`,
+    `https://wa.me/${restaurant.telephone}`,
+  ],
+  priceRange:        '$',
+  image:             absImage,
+} : null;
+---
+
+<!-- Primary meta -->
+<title>{fullTitle}</title>
+<meta name="description"          content={description} />
+<meta name="robots"               content={noindex ? 'noindex,nofollow' : 'index,follow'} />
+<link rel="canonical"             href={canonical} />
+
+<!-- Open Graph (Facebook, WhatsApp preview) -->
+<meta property="og:type"          content={type} />
+<meta property="og:url"           content={canonical} />
+<meta property="og:title"         content={fullTitle} />
+<meta property="og:description"   content={description} />
+<meta property="og:image"         content={absImage} />
+<meta property="og:image:width"   content="1200" />
+<meta property="og:image:height"  content="630" />
+<meta property="og:site_name"     content={siteName} />
+<meta property="og:locale"        content="es_AR" />
+
+<!-- Twitter / X Card -->
+<meta name="twitter:card"         content="summary_large_image" />
+<meta name="twitter:title"        content={fullTitle} />
+<meta name="twitter:description"  content={description} />
+<meta name="twitter:image"        content={absImage} />
+
+<!-- Favicon -->
+<link rel="icon"                  href="/favicon.ico" sizes="any" />
+<link rel="icon"                  href="/icon.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon"      href="/apple-touch-icon.png" />
+<link rel="manifest"              href="/manifest.webmanifest" />
+
+<!-- Theme color (barra del navegador en mobile) -->
+<meta name="theme-color"          content="#1B3A2D" />
+
+<!-- Schema.org JSON-LD -->
+{restaurantSchema && (
+  <script type="application/ld+json" is:inline set:html={JSON.stringify(restaurantSchema)} />
+)}
