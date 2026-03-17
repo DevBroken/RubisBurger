@@ -15,7 +15,7 @@ export default defineConfig({
   },
 
   // SEO: sitemap y canonical base URL
-  site: 'https://rubis-burger.netlify.app', // ← cambiá esto cuando tengas dominio
+  site: 'https://rubisburger.vercel.app', // ← cambiá esto cuando tengas dominio
 
   // Compresión y optimización de imágenes
   image: {
