@@ -134,20 +134,20 @@ Abrí el archivo `.env` con cualquier editor de texto (Bloc de notas, VSCode, et
 
 ```env
 # Del objeto firebaseConfig que copiaste en el paso 4.5:
-PUBLIC_FIREBASE_API_KEY=AIzaSy...
-PUBLIC_FIREBASE_AUTH_DOMAIN=rubis-burger.firebaseapp.com
-PUBLIC_FIREBASE_PROJECT_ID=rubis-burger
-PUBLIC_FIREBASE_STORAGE_BUCKET=rubis-burger.appspot.com
-PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
-PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
+PUBLIC_FIREBASE_API_KEY=
+PUBLIC_FIREBASE_AUTH_DOMAIN=
+PUBLIC_FIREBASE_PROJECT_ID=
+PUBLIC_FIREBASE_STORAGE_BUCKET=
+PUBLIC_FIREBASE_MESSAGING_SENDER_ID=
+PUBLIC_FIREBASE_APP_ID=
 
 # Del archivo JSON que descargaste en el paso 4.6:
-FIREBASE_ADMIN_PROJECT_ID=tu-project-id-aqui
-FIREBASE_ADMIN_CLIENT_EMAIL=firebase-adminsdk-xxxxx@rubis-burger.iam.gserviceaccount.com
-FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----\n"
+FIREBASE_ADMIN_PROJECT_ID=
+FIREBASE_ADMIN_CLIENT_EMAIL=
+FIREBASE_ADMIN_PRIVATE_KEY=
 
 # Email que usaste al crear el usuario en Authentication:
-ADMIN_EMAIL=admin@rubis.com
+ADMIN_EMAIL=
 ```
 
 > **⚠️ Importante:** La `PRIVATE_KEY` debe ir entre comillas dobles y los saltos de línea deben ser `\n`.
