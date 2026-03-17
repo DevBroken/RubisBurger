@@ -1,16 +1,14 @@
 // astro.config.mjs
 import { defineConfig } from 'astro/config';
 import tailwindcss from '@tailwindcss/vite';
-import node from '@astrojs/node';
+import vercel from '@astrojs/vercel';
 
 export default defineConfig({
   // SSR solo para las rutas del admin que necesitan Firebase Admin SDK
   // El menú público se pre-renderiza como HTML estático (máximo SEO + rendimiento)
   output: 'static',
 
-  adapter: node({
-    mode: 'standalone',
-  }),
+  adapter: vercel(),
 
   vite: {
     plugins: [tailwindcss()],
