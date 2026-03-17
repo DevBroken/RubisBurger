@@ -142,7 +142,7 @@ PUBLIC_FIREBASE_MESSAGING_SENDER_ID=123456789
 PUBLIC_FIREBASE_APP_ID=1:123456789:web:abc123
 
 # Del archivo JSON que descargaste en el paso 4.6:
-FIREBASE_ADMIN_PROJECT_ID=rubis-burger
+FIREBASE_ADMIN_PROJECT_ID=tu-project-id-aqui
 FIREBASE_ADMIN_CLIENT_EMAIL=firebase-adminsdk-xxxxx@rubis-burger.iam.gserviceaccount.com
 FIREBASE_ADMIN_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\nMIIE...\n-----END PRIVATE KEY-----\n"
 
