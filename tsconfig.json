@@ -1,0 +1,16 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": {
+    "baseUrl": ".",
+    "paths": {
+      "@/*":           ["src/*"],
+      "@core/*":       ["src/core/*"],
+      "@infra/*":      ["src/infrastructure/*"],
+      "@components/*": ["src/components/*"],
+      "@lib/*":        ["src/lib/*"],
+      "@styles/*":     ["src/styles/*"]
+    },
+    "strictNullChecks": true,
+    "noImplicitAny": true
+  }
+}
