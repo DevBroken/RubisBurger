@@ -6,9 +6,10 @@ import type { Brand } from '@core/entities/Brand';
 
 interface Props {
   brand: Brand;
+  decorative?: { url: string; alt: string; active: boolean };
 }
 
-const { brand } = Astro.props;
+const { brand, decorative } = Astro.props;
 ---
 
 <footer
@@ -18,8 +19,8 @@ const { brand } = Astro.props;
 >
   {brand.logoUrl && (
     <img
-      src={brand.logoUrl}
-      alt={`Logo de ${brand.name}`}
+      src={decorative.url || brand.logoUrl}
+      alt={decorative.alt || `Logo de ${brand.name}`}
       width="70"
       height="70"
       loading="lazy"
@@ -58,13 +59,19 @@ const { brand } = Astro.props;
   </nav>
 
   <p class="mt-6 text-xs text-[#F5E6C0]/50">
-    © {new Date().getFullYear()} {brand.name} · Hecho con 🍔
+    © {new Date().getFullYear()} {brand.name} · Hecho por <a
+      href="https://github.com/joelmiguelvalente"
+      target="_blank"
+      rel="noopener noreferrer"
+      class="text-[#F5E6C0]/50 underline"
+      aria-label={`Seguir a Rubis Hamburguesas en Instagram (abre en nueva pestaña)`}
+    >Miguel92</a> y con 🍔
   </p>
 
   <!-- Link al admin — discreto, no indexable -->
   <a
     href="/admin"
-    class="mt-2 block text-[0.65rem] text-[#F5E6C0]/10 hover:text-[#F5E6C0]/35
+    class="mt-2 block text-[0.65rem] text-[#F5E6C0]/30 hover:text-[#F5E6C0]/35
            transition-colors duration-200 focus-visible:text-[#F5E6C0]/50"
     aria-label="Acceso al panel de administración"
   >

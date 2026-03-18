@@ -103,6 +103,6 @@ export const DEFAULT_BRAND: Omit<BrandData, 'updatedAt'> = {
   instagram:       'rubis.burger',
   whatsappNumber:  '5491154797171',
   whatsappMessage: 'Hola! Quiero hacer un pedido 🍔',
-  logoUrl:         '/images/rubis.jpg',
+  logoUrl:         '/images/rubis.webp',
   categories:      ['Hamburguesas', 'Extras'],
 };

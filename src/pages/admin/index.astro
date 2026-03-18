@@ -144,9 +144,10 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
       <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
         <nav aria-label="Secciones del panel de administración">
           <div class="flex gap-1 border-b border-[#F5E6C0]/08 mb-6 overflow-x-auto" role="tablist">
-            <button class="tab-btn active" role="tab" aria-selected="true"  aria-controls="tab-menu"   id="tab-menu-btn"   data-tab="tab-menu">   🍔 Menú</button>
-            <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-marca"  id="tab-marca-btn"  data-tab="tab-marca">  🏷 Marca</button>
-            <button class="tab-btn"        role="tab" aria-selected="false" aria-controls="tab-config" id="tab-config-btn" data-tab="tab-config"> ⚙️ Config</button>
+            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-menu" id="tab-menu-btn" data-tab="tab-menu"> 🍔 Menú</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-marca" id="tab-marca-btn"  data-tab="tab-marca">🏷 Marca</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-config" id="tab-config-btn" data-tab="tab-config">⚙️ Config</button>
+            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-media" id="tab-media-btn" data-tab="tab-media">🖼 Imágenes</button>
           </div>
         </nav>
 
@@ -261,6 +262,85 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           </section>
         </div>
 
+        <!-- TAB: IMÁGENES -->
+        <div id="tab-media" role="tabpanel" aria-labelledby="tab-media-btn" tabindex="0" class="hidden">
+
+          <div class="info-banner mb-5">
+            Seleccioná qué imagen usar para cada slot. Las imágenes deben estar en
+            <strong class="text-[#F0C040]">/public/images/</strong> del proyecto.
+          </div>
+
+          <!-- Logo -->
+          <section class="panel" aria-labelledby="media-logo-title">
+            <h2 id="media-logo-title">Logo</h2>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div class="fg">
+                <label for="media-logo-url">Ruta de la imagen</label>
+                <input type="text" id="media-logo-url" placeholder="/images/logo.jpg" />
+              </div>
+              <div class="fg">
+                <label for="media-logo-alt">Texto alternativo</label>
+                <input type="text" id="media-logo-alt" placeholder="Logo de Rubis Hamburguesas" />
+              </div>
+            </div>
+            <div id="media-logo-preview" class="mb-4 hidden">
+              <img id="media-logo-img" src="" alt="" class="h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
+            </div>
+            <button onclick="saveMedia('logo')" class="btn-gold">Guardar logo</button>
+          </section>
+
+          <!-- Social -->
+          <section class="panel" aria-labelledby="media-social-title">
+            <h2 id="media-social-title">Imagen para redes sociales</h2>
+            <p class="text-xs text-[#F5E6C0]/40 mb-4">
+              Se usa cuando alguien comparte el link del sitio en WhatsApp, Instagram, etc.
+              Recomendado: 1200×630px.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div class="fg">
+                <label for="media-social-url">Ruta de la imagen</label>
+                <input type="text" id="media-social-url" placeholder="/images/social.jpg" />
+              </div>
+              <div class="fg">
+                <label for="media-social-alt">Descripción</label>
+                <input type="text" id="media-social-alt" placeholder="Rubis Hamburguesas - Smash Burgers" />
+              </div>
+            </div>
+            <div id="media-social-preview" class="mb-4 hidden">
+              <img id="media-social-img" src="" alt="" class="rounded-xl object-cover w-full max-w-sm border border-[#F5E6C0]/10" />
+            </div>
+            <button onclick="saveMedia('social')" class="btn-gold">Guardar imagen social</button>
+          </section>
+
+          <!-- Decorativa -->
+          <section class="panel" aria-labelledby="media-deco-title">
+            <h2 id="media-deco-title">Imagen decorativa</h2>
+            <p class="text-xs text-[#F5E6C0]/40 mb-4">
+              Imagen sin fondo (PNG). Configurada para el footer — activala cuando estés listo.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+              <div class="fg">
+                <label for="media-deco-url">Ruta de la imagen</label>
+                <input type="text" id="media-deco-url" placeholder="/images/decorative.png" />
+              </div>
+              <div class="fg">
+                <label for="media-deco-alt">Descripción</label>
+                <input type="text" id="media-deco-alt" placeholder="Rubis Hamburguesas" />
+              </div>
+            </div>
+            <div id="media-deco-preview" class="mb-4 hidden">
+              <img id="media-deco-img" src="" alt=""
+                   class="max-h-32 object-contain rounded-xl border border-[#F5E6C0]/10 p-2" />
+            </div>
+            <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70 mb-4">
+              <input type="checkbox" id="media-deco-active" class="accent-[#D4A017] h-4 w-4" />
+              <span>Mostrar en el footer</span>
+            </label>
+            <button onclick="saveMedia('decorative')" class="btn-gold">Guardar imagen decorativa</button>
+          </section>
+
+        </div>
+
       </div><!-- /max-w -->
     </div><!-- /cms-panel -->
   </div><!-- /admin-root -->
@@ -293,6 +373,14 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
           <div class="fg sm:col-span-2">
             <label for="item-desc">Descripción / ingredientes</label>
             <textarea id="item-desc" rows="3" placeholder="Medallón de carne 120g, cheddar, lechuga…"></textarea>
+          </div>
+          <div class="fg sm:col-span-2">
+            <label for="item-image">Imagen del producto (opcional)</label>
+            <input type="text" id="item-image" placeholder="/items/clasica.jpg" />
+            <div id="item-image-preview" class="mt-2 hidden">
+              <img id="item-image-img" src="" alt=""
+                   class="h-28 w-28 rounded-xl object-cover border border-[#F5E6C0]/10" />
+            </div>
           </div>
           <div class="fg">
             <label for="item-category">Categoría</label>
@@ -506,7 +594,7 @@ function mapAuthError(code: string): string {
 
 // ─── Load data ─────────────────────────────────────────────────────
 async function loadData() {
-  await Promise.all([loadItems(), loadBrand()]);
+  await Promise.all([loadItems(), loadBrand(), loadMedia()]);
 }
 
 async function loadItems() {
@@ -623,10 +711,12 @@ $('btn-new-item').addEventListener('click', () => (window as any).openItemModal(
   ($('item-name')     as HTMLInputElement).value  = item?.name ?? '';
   ($('item-price')    as HTMLInputElement).value  = item?.price ?? '';
   ($('item-desc')     as HTMLTextAreaElement).value = item?.description ?? '';
+  ($('item-image')    as HTMLInputElement).value = item?.imageUrl ?? '';
   ($('item-tag')      as HTMLInputElement).value  = item?.tag ?? '';
   ($('item-featured') as HTMLInputElement).checked = !!item?.featured;
   ($('item-available')as HTMLInputElement).checked = item ? item.available !== false : true;
 
+  updateItemImagePreview(item?.imageUrl ?? '');
   // Poblar el select de categorías
   const catSel = $('item-category') as HTMLSelectElement;
   catSel.innerHTML = (currentBrand.categories ?? ['Hamburguesas', 'Extras'])
@@ -674,6 +764,7 @@ $('item-form').addEventListener('submit', async (e) => {
     name,
     price:       ($('item-price') as HTMLInputElement).value.trim(),
     description: ($('item-desc') as HTMLTextAreaElement).value.trim(),
+    imageUrl:    ($('item-image') as HTMLInputElement).value.trim(),
     category:    ($('item-category') as HTMLSelectElement).value,
     tag:         ($('item-tag') as HTMLInputElement).value.trim(),
     featured:    ($('item-featured') as HTMLInputElement).checked,
@@ -867,4 +958,73 @@ function getDefaultBrand() {
     logoUrl: '', categories: ['Hamburguesas', 'Extras'],
   };
 }
+
+$('item-image').addEventListener('input', (e) => {
+  updateItemImagePreview((e.target as HTMLInputElement).value);
+});
+
+function updateItemImagePreview(url: string) {
+  const preview = $('item-image-preview');
+  const img     = $('item-image-img') as HTMLImageElement;
+  if (url) {
+    img.src = url;
+    preview.classList.remove('hidden');
+  } else {
+    preview.classList.add('hidden');
+  }
+}
+
+// ── Media ───────────────────────────────────────────────────────────
+async function loadMedia() {
+  const keys = ['logo', 'social', 'decorative'] as const;
+  for (const key of keys) {
+    const snap = await getDoc(doc(db, 'media', key));
+    if (!snap.exists()) continue;
+    const data = snap.data();
+    const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+    ($(`${prefix}-url`)  as HTMLInputElement).value = data['url']  ?? '';
+    ($(`${prefix}-alt`)  as HTMLInputElement).value = data['alt']  ?? '';
+    if (key === 'decorative') {
+      ($('media-deco-active') as HTMLInputElement).checked = data['active'] ?? false;
+    }
+    updateMediaPreview(key, data['url'] ?? '');
+  }
+}
+
+function updateMediaPreview(key: string, url: string) {
+  const prefix  = key === 'decorative' ? 'media-deco' : `media-${key}`;
+  const preview = $(`${prefix}-preview`);
+  const img     = $(`${prefix}-img`) as HTMLImageElement;
+  if (url) {
+    img.src = url;
+    img.alt = ($(`${prefix}-alt`) as HTMLInputElement).value;
+    preview.classList.remove('hidden');
+  } else {
+    preview.classList.add('hidden');
+  }
+}
+
+(window as any).saveMedia = async (key: string) => {
+  const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+  const url    = ($(`${prefix}-url`)  as HTMLInputElement).value.trim();
+  const alt    = ($(`${prefix}-alt`)  as HTMLInputElement).value.trim();
+  const active = key === 'decorative'
+    ? ($('media-deco-active') as HTMLInputElement).checked
+    : true;
+
+  await setDoc(doc(db, 'media', key), {
+    url, alt, active, updatedAt: serverTimestamp()
+  }, { merge: true });
+
+  updateMediaPreview(key, url);
+  toast(`${key === 'logo' ? 'Logo' : key === 'social' ? 'Imagen social' : 'Imagen decorativa'} guardada ✓`, 'success');
+};
+
+// Input url → actualizar preview en tiempo real
+['logo', 'social', 'decorative'].forEach(key => {
+  const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+  $(`${prefix}-url`).addEventListener('input', (e) => {
+    updateMediaPreview(key, (e.target as HTMLInputElement).value);
+  });
+});
 </script>
