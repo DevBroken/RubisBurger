@@ -44,6 +44,11 @@ const menuByCategory: MenuByCategory[] = brand.categories
   }))
   .filter(section => section.items.length > 0);
 
+const mediaSnap = await adminDb.collection('media').get();
+const mediaMap  = Object.fromEntries(mediaSnap.docs.map(d => [d.id, d.data()]));
+const socialImg = mediaMap['social']?.url ?? '/images/Social.webp';
+const logoImg   = mediaMap['logo']?.url   ?? '/images/rubis.webp';
+
 // ── SEO ───────────────────────────────────────────────────────────
 const description = `${brand.name} - ${brand.slogan}. ${brand.address}. Pedidos por WhatsApp.`;
 ---
@@ -51,6 +56,7 @@ const description = `${brand.name} - ${brand.slogan}. ${brand.address}. Pedidos 
 <BaseLayout
   title={`${brand.name} | ${brand.slogan}`}
   description={description}
+  image={socialImg}
   restaurant={{
     name:          brand.name + ' ' + brand.subName,
     address:       brand.address,
@@ -60,7 +66,7 @@ const description = `${brand.name} - ${brand.slogan}. ${brand.address}. Pedidos 
   }}
 >
   <!-- Hero -->
-  <HeroSection brand={brand} />
+  <HeroSection brand={brand} logoUrl={logoImg} />
 
   <!-- Menú -->
   <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16">
@@ -103,5 +109,5 @@ const description = `${brand.name} - ${brand.slogan}. ${brand.address}. Pedidos 
   </div>
 
   <!-- Footer -->
-  <SiteFooter brand={brand} />
+  <SiteFooter brand={brand} decorative={mediaMap['decorative']} />
 </BaseLayout>

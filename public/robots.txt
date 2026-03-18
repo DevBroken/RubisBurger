@@ -4,4 +4,4 @@ Allow: /
 # No indexar el panel admin
 Disallow: /admin
 
-Sitemap: https://rubis-burger.netlify.app/sitemap-index.xml
+Sitemap: https://rubisburger.vercel.app/sitemap-index.xml
