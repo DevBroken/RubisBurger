@@ -5,41 +5,33 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Página no encontrada | Rubis Hamburguesas"
-  description="La página que buscás no existe. Volvé al menú de Rubis Hamburguesas."
-  noindex={true}
+    title="Página no encontrada | Rubis Hamburguesas"
+    description="La página que buscás no existe. Volvé al menú de Rubis Hamburguesas."
+    noindex={true}
 >
-  <div class="flex min-h-screen flex-col items-center justify-center px-6 py-20 text-center bg-[#102419]">
+    <div class="flex min-h-svh flex-col items-center justify-center px-6 py-20 text-center bg-[#102419]">
 
-    <!-- Emoji decorativo — aria-hidden -->
-    <div
-      class="mb-6 text-8xl animate-[bounce_2s_ease-in-out_infinite]"
-      aria-hidden="true"
-    >
-      🍔
+        <h1 class="font-display font-black text-[clamp(5rem,20vw,10rem)] text-[#D4A017] leading-none mb-2">
+            404
+        </h1>
+
+        <p class="font-condensed font-bold text-lg uppercase tracking-[0.3em] text-[#F5E6C0]/60 mb-3">
+            Página no encontrada
+        </p>
+
+        <p class="text-sm text-[#F5E6C0]/40 max-w-sm mb-8 leading-relaxed">
+            Esta página no existe o fue movida. Pero tranquilo, las hamburguesas siguen ahí.
+        </p>
+
+        <a
+            href="/"
+            class="inline-flex items-center gap-2 rounded-full bg-[#D4A017] px-8 py-3.5
+                          font-condensed text-base font-bold text-[#102419]
+                          transition-[background-color,transform] duration-200 hover:bg-[#F0C040] hover:-translate-y-0.5
+                          focus-visible:outline focus-visible:outline-3 focus-visible:outline-[#F0C040] focus-visible:outline-offset-2"
+            aria-label="Volver al menú principal de Rubis Hamburguesas"
+        >
+            ← Ver el menú
+        </a>
     </div>
-
-    <h1 class="font-display font-black text-[clamp(5rem,20vw,10rem)] text-[#D4A017] leading-none mb-2">
-      404
-    </h1>
-
-    <p class="font-condensed font-bold text-lg uppercase tracking-[0.3em] text-[#F5E6C0]/60 mb-3">
-      Página no encontrada
-    </p>
-
-    <p class="text-sm text-[#F5E6C0]/40 max-w-sm mb-8 leading-relaxed">
-      Esta página no existe o fue movida. Pero tranquilo, las hamburguesas siguen ahí.
-    </p>
-
-    <a
-      href="/"
-      class="inline-flex items-center gap-2 rounded-full bg-[#D4A017] px-8 py-3.5
-             font-condensed font-black text-sm uppercase tracking-wide text-[#102419]
-             transition-all duration-200 hover:bg-[#F0C040] hover:-translate-y-0.5
-             focus-visible:outline focus-visible:outline-3 focus-visible:outline-[#F0C040] focus-visible:outline-offset-2"
-      aria-label="Volver al menú principal de Rubis Hamburguesas"
-    >
-      ← Ver el menú
-    </a>
-  </div>
 </BaseLayout>

@@ -4,19 +4,19 @@
 import type { IMenuRepository } from '@core/interfaces/IMenuRepository';
 
 export class DeleteMenuItemUseCase {
-  // D — Depende de la abstracción, no de Firebase
-  constructor(private readonly menuRepo: IMenuRepository) {}
+    // D — Depende de la abstracción, no de Firebase
+    constructor(private readonly menuRepo: IMenuRepository) {}
 
-  async execute(id: string): Promise<void> {
-    if (!id || id.trim().length === 0) {
-      throw new Error('DeleteMenuItemUseCase: el ID es obligatorio');
+    async execute(id: string): Promise<void> {
+        if (!id || id.trim().length === 0) {
+            throw new Error('DeleteMenuItemUseCase: el ID es obligatorio');
+        }
+
+        const item = await this.menuRepo.getById(id);
+        if (!item) {
+            throw new Error(`DeleteMenuItemUseCase: item "${id}" no encontrado`);
+        }
+
+        await this.menuRepo.delete(id);
     }
-
-    const item = await this.menuRepo.getById(id);
-    if (!item) {
-      throw new Error(`DeleteMenuItemUseCase: item "${id}" no encontrado`);
-    }
-
-    await this.menuRepo.delete(id);
-  }
 }

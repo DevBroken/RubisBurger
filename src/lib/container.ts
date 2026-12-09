@@ -16,16 +16,16 @@ const brandRepo   = new FirebaseBrandRepository();
 const storageRepo = new FirebaseStorageService();
 
 export const container = {
-  // Repositories — disponibles para uso directo si hace falta
-  menuRepository:  menuRepo,
-  brandRepository: brandRepo,
-  storageService:  storageRepo,
+    // Repositories — disponibles para uso directo si hace falta
+    menuRepository:  menuRepo,
+    brandRepository: brandRepo,
+    storageService:  storageRepo,
 
-  // Use Cases — lógica de negocio encapsulada
-  getMenu:        new GetMenuUseCase(menuRepo),
-  saveMenuItem:   new SaveMenuItemUseCase(menuRepo),
-  deleteMenuItem: new DeleteMenuItemUseCase(menuRepo),
-  updateBrand:    new UpdateBrandUseCase(brandRepo, storageRepo),
+    // Use Cases — lógica de negocio encapsulada
+    getMenu:        new GetMenuUseCase(menuRepo),
+    saveMenuItem:   new SaveMenuItemUseCase(menuRepo),
+    deleteMenuItem: new DeleteMenuItemUseCase(menuRepo),
+    updateBrand:    new UpdateBrandUseCase(brandRepo, storageRepo),
 } as const;
 
 export type Container = typeof container;

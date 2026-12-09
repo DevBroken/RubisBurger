@@ -11,9 +11,11 @@ node_modules/
 # build output
 dist/
 .output/
+.vercel/
 
 # Astro
 .astro/
+.taste-skill/
 
 # OS
 .DS_Store

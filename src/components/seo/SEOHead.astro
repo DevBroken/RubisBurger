@@ -4,30 +4,30 @@
 // Cumple: Open Graph, Twitter Cards, Schema.org (JSON-LD), canonical
 
 interface Props {
-  title:       string;
-  description: string;
-  canonical?:  string;
-  image?:      string;
-  type?:       'website' | 'article';
-  noindex?:    boolean;
-  // Schema.org Restaurant data (solo en la página principal)
-  restaurant?: {
-    name:       string;
-    address:    string;
-    telephone:  string;
-    instagram:  string;
-    servesCuisine: string;
-  };
+    title:       string;
+    description: string;
+    canonical?:  string;
+    image?:      string;
+    type?:       'website' | 'article';
+    noindex?:    boolean;
+    // Schema.org Restaurant data (solo en la página principal)
+    restaurant?: {
+        name:       string;
+        address:    string;
+        telephone:  string;
+        instagram:  string;
+        servesCuisine: string;
+    };
 }
 
 const {
-  title,
-  description,
-  canonical = Astro.url.href,
-  image     = '/og-image.jpg',
-  type      = 'website',
-  noindex   = false,
-  restaurant,
+    title,
+    description,
+    canonical = Astro.url.href,
+    image     = '/og-image.jpg',
+    type      = 'website',
+    noindex   = false,
+    restaurant,
 } = Astro.props;
 
 const siteName  = 'Rubis Hamburguesas';
@@ -36,23 +36,23 @@ const absImage  = image.startsWith('http') ? image : new URL(image, Astro.site).
 
 // Schema.org — Restaurant (rich results en Google)
 const restaurantSchema = restaurant ? {
-  '@context':       'https://schema.org',
-  '@type':          'Restaurant',
-  name:             restaurant.name,
-  description,
-  servesCuisine:    restaurant.servesCuisine,
-  address: {
-    '@type':          'PostalAddress',
-    streetAddress:    restaurant.address,
-    addressCountry:   'AR',
-  },
-  telephone:         restaurant.telephone,
-  sameAs: [
-    `https://www.instagram.com/${restaurant.instagram}/`,
-    `https://wa.me/${restaurant.telephone}`,
-  ],
-  priceRange:        '$',
-  image:             absImage,
+    '@context':       'https://schema.org',
+    '@type':          'Restaurant',
+    name:             restaurant.name,
+    description,
+    servesCuisine:    restaurant.servesCuisine,
+    address: {
+        '@type':          'PostalAddress',
+        streetAddress:    restaurant.address,
+        addressCountry:   'AR',
+    },
+    telephone:         restaurant.telephone,
+    sameAs: [
+        `https://www.instagram.com/${restaurant.instagram}/`,
+        `https://wa.me/${restaurant.telephone}`,
+    ],
+    priceRange:        '$',
+    image:             absImage,
 } : null;
 ---
 
@@ -90,5 +90,5 @@ const restaurantSchema = restaurant ? {
 
 <!-- Schema.org JSON-LD -->
 {restaurantSchema && (
-  <script type="application/ld+json" is:inline set:html={JSON.stringify(restaurantSchema)} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(restaurantSchema)} />
 )}

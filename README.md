@@ -1,7 +1,7 @@
 # 🍔 Rubis Hamburguesas — Sitio Web + CMS
 
 Sitio web con menú digital y panel de administración para Rubis Hamburguesas.
-Construido con **Astro 5 + Firebase**, principios **SOLID**, **SEO** avanzado y **WCAG 2.1 AA**.
+Construido con **Astro 7 + Firebase**, principios **SOLID**, **SEO** avanzado y **WCAG 2.1 AA**.
 
 ---
 
@@ -49,7 +49,7 @@ Para verificar que quedó instalado, abrí la terminal (en Windows: buscá "cmd"
 ```bash
 node -v
 ```
-Debe mostrar algo como `v22.x.x`.
+Debe mostrar `v22.12.0` o superior (Astro 7 ya no soporta Node 18/20).
 
 ---
 
@@ -273,6 +273,14 @@ Luego arrastrá la carpeta `dist/` a https://app.netlify.com/drop
 
 **El admin pide contraseña y no entra**
 → Verificá que creaste el usuario en Firebase Authentication (paso 4.4)
+
+---
+
+## 🧹 Convenciones de código
+
+- Indentación: **4 espacios** (configurado en `.editorconfig` y `.vscode/settings.json`).
+- Estilos: una sola paleta de marca (verde oscuro / crema / dorado) y dos tipografías (Oswald + Nunito Sans).
+- Tipos: `pnpm exec astro check` antes de publicar.
 
 ---
 

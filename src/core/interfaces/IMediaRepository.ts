@@ -4,7 +4,7 @@
 import type { MediaItem, MediaKey } from '@core/entities/Media';
 
 export interface IMediaRepository {
-  getAll():                    Promise<MediaItem[]>;
-  getByKey(key: MediaKey):     Promise<MediaItem | null>;
-  save(item: MediaItem):       Promise<void>;
+    getAll():                    Promise<MediaItem[]>;
+    getByKey(key: MediaKey):     Promise<MediaItem | null>;
+    save(item: MediaItem):       Promise<void>;
 }

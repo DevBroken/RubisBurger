@@ -7,106 +7,95 @@
 import type { MenuItem } from '@core/entities/MenuItem';
 
 interface Props {
-  item: MenuItem;
+    item: MenuItem;
 }
 
 const { item } = Astro.props;
 
 // aria-label descriptivo para lectores de pantalla
 const ariaLabel = [
-  item.name,
-  item.description,
-  item.imageUrl ?? '',
-  item.price ? `Precio: ${item.price}` : '',
-  item.tag   ? item.tag : '',
+    item.name,
+    item.description,
+    item.imageUrl ?? '',
+    item.price ? `Precio: ${item.price}` : '',
+    item.tag   ? item.tag : '',
 ].filter(Boolean).join('. ');
 ---
 
 <article
-  class:list={[
-    'menu-card group relative overflow-hidden rounded-2xl border transition-all duration-300',
-    'focus-within:ring-2 focus-within:ring-[#D4A017] focus-within:ring-offset-2 focus-within:ring-offset-[#102419]',
-    item.featured
-      ? 'col-span-full border-[#D4A017]/30 bg-gradient-to-br from-[#D4A017]/10 to-[#D4A017]/03'
-      : 'border-[#F5E6C0]/08 bg-gradient-to-br from-[#F5E6C0]/05 to-[#F5E6C0]/02',
-    'hover:-translate-y-1 hover:shadow-xl hover:shadow-black/30',
-    'hover:border-[#D4A017]/25',
-  ]}
-  aria-label={ariaLabel}
->
-  <!-- Línea superior decorativa (visible en featured o en hover) -->
-  <div
     class:list={[
-      'absolute inset-x-0 top-0 h-0.5 transition-opacity duration-200',
-      'bg-gradient-to-r from-[#D4A017] via-[#F0C040] to-transparent',
-      item.featured ? 'opacity-100' : 'opacity-0 group-hover:opacity-100',
+        'menu-card group relative overflow-hidden rounded-2xl transition-[background-color,transform] duration-300',
+        'focus-within:ring-2 focus-within:ring-[#D4A017] focus-within:ring-offset-2 focus-within:ring-offset-[#102419]',
+        item.featured
+            ? 'col-span-full bg-[#254D3C]'
+            : 'bg-[#173226] hover:bg-[#1B3A2D]',
+        'hover:-translate-y-1',
     ]}
-    aria-hidden="true"
-  />
-
-  <!-- Imagen (si existe) -->
-  {item.imageUrl && (
-    <div class="aspect-video w-full overflow-hidden">
-      <img
-        src={item.imageUrl}
-        alt={`Foto de ${item.name}`}
-        width="600"
-        height="338"
-        loading="lazy"
-        decoding="async"
-        class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-      />
-    </div>
-  )}
-
-  <div class="p-5 sm:p-6">
-    <!-- Header: nombre + precio -->
-    <div class="flex items-start justify-between gap-3 mb-2">
-      <h3
-        class:list={[
-          'font-display font-bold leading-tight',
-          item.featured
-            ? 'text-2xl text-[#F0C040]'
-            : 'text-xl text-[#FDF6E7]',
-        ]}
-      >
-        {item.name}
-      </h3>
-
-      {item.price && (
-        <!-- WCAG 1.3.3: no solo color para indicar precio -->
-        <span
-          class="shrink-0 font-condensed font-black text-lg text-[#D4A017] tabular-nums"
-          aria-label={`Precio: ${item.price}`}
-        >
-          {item.price}
-        </span>
-      )}
-    </div>
-
-    <!-- Descripción -->
-    {item.description && (
-      <p class="text-sm italic text-[#F5E6C0]/65 leading-relaxed">
-        {item.description}
-      </p>
+    aria-label={ariaLabel}
+>
+    <!-- Imagen (si existe) -->
+    {item.imageUrl && (
+        <div class="aspect-video w-full overflow-hidden">
+            <img
+                src={item.imageUrl}
+                alt={`Foto de ${item.name}`}
+                width="600"
+                height="338"
+                loading="lazy"
+                decoding="async"
+                class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+            />
+        </div>
     )}
 
-    <!-- Tag / chip -->
-    {item.tag && (
-      <div class="mt-3">
-        <span
-          class:list={[
-            'inline-block font-condensed font-bold text-xs uppercase tracking-widest',
-            'px-3 py-1 rounded-full',
-            item.featured
-              ? 'bg-[#D4A017]/20 border border-[#D4A017]/40 text-[#F0C040]'
-              : 'bg-[#1B3A2D] border border-[#D4A017]/30 text-[#D4A017]',
-          ]}
-          aria-label={`Etiqueta: ${item.tag}`}
-        >
-          {item.tag}
-        </span>
-      </div>
-    )}
-  </div>
+    <div class="p-5 sm:p-6">
+        <!-- Header: nombre + precio -->
+        <div class="flex items-start justify-between gap-3 mb-2">
+            <h3
+                class:list={[
+                    'font-display font-bold leading-tight',
+                    item.featured
+                        ? 'text-2xl text-[#F0C040]'
+                        : 'text-xl text-brand-cream-light',
+                ]}
+            >
+                {item.name}
+            </h3>
+
+            {item.price && (
+                /* WCAG 1.3.3: no solo color para indicar precio */
+                <span
+                    class="shrink-0 font-condensed font-black text-lg text-[#F0C040] tabular-nums"
+                    aria-label={`Precio: ${item.price}`}
+                >
+                    {item.price}
+                </span>
+            )}
+        </div>
+
+        <!-- Descripción -->
+        {item.description && (
+            <p class="text-sm italic text-[#F5E6C0]/65 leading-relaxed">
+                {item.description}
+            </p>
+        )}
+
+        <!-- Tag / chip -->
+        {item.tag && (
+            <div class="mt-3">
+                <span
+                    class:list={[
+                        'inline-block font-condensed font-bold text-sm',
+                        'px-3 py-1 rounded-full',
+                        item.featured
+                            ? 'bg-[#D4A017] text-[#102419]'
+                            : 'bg-[#102419] text-[#F0C040]',
+                    ]}
+                    aria-label={`Etiqueta: ${item.tag}`}
+                >
+                    {item.tag}
+                </span>
+            </div>
+        )}
+    </div>
 </article>

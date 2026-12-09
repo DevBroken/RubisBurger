@@ -9,525 +9,541 @@ import BaseLayout from '@/layouts/BaseLayout.astro';
 ---
 
 <BaseLayout
-  title="Panel Admin | Rubis Hamburguesas"
-  description="Panel de administración de Rubis Hamburguesas"
-  noindex={true}
+    title="Panel Admin | Rubis Hamburguesas"
+    description="Panel de administración de Rubis Hamburguesas"
+    noindex={true}
 >
-  <!-- El panel admin es una SPA con islands de Astro -->
-  <!-- Se carga el componente React solo en el cliente -->
+    <!-- El panel admin es una SPA con islands de Astro -->
+    <!-- Se carga el componente React solo en el cliente -->
 
-  <div id="admin-root" class="min-h-screen bg-[#0d1f17]">
+    <div id="admin-root" class="min-h-screen bg-[#0d1f17]">
 
-    <!-- Estado: verificando sesión -->
-    <div id="auth-loading" class="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
-      <div class="text-center">
-        <div class="inline-block h-8 w-8 rounded-full border-2 border-[#D4A017] border-t-transparent animate-spin mb-4"
-             aria-hidden="true"></div>
-        <p class="font-condensed text-[#F5E6C0]/50 uppercase tracking-widest text-sm">Verificando sesión…</p>
-      </div>
-    </div>
-
-    <!-- Estado: no autenticado (login) -->
-    <div id="login-panel" class="hidden min-h-screen flex items-center justify-center px-6 py-12">
-      <div class="w-full max-w-sm">
-
-        <!-- Logo placeholder -->
-        <div class="text-center mb-8">
-          <div class="mx-auto mb-4 h-20 w-20 rounded-full bg-gradient-to-br from-[#1B3A2D] to-[#102419]
-                      shadow-[0_0_0_3px_#D4A017] flex items-center justify-center
-                      font-display text-3xl text-[#F5E6C0]" aria-hidden="true">
-            R
-          </div>
-          <h1 class="font-display font-black text-2xl text-[#FDF6E7] mb-1">Panel Admin</h1>
-          <p class="text-xs text-[#F5E6C0]/40 font-condensed uppercase tracking-wider">Rubis Hamburguesas</p>
-        </div>
-
-        <!-- Formulario de login -->
-        <form id="login-form" novalidate aria-label="Formulario de inicio de sesión">
-          <fieldset class="space-y-4 border-none p-0 m-0">
-            <legend class="sr-only">Credenciales de acceso</legend>
-
-            <div>
-              <label for="login-email" class="block font-condensed font-bold text-xs uppercase tracking-[0.2em] text-[#F5E6C0]/45 mb-1.5">
-                Email
-              </label>
-              <input
-                type="email"
-                id="login-email"
-                name="email"
-                autocomplete="email"
-                required
-                aria-required="true"
-                aria-describedby="email-error"
-                class="w-full rounded-lg border border-[#F5E6C0]/10 bg-[#F5E6C0]/05
-                       px-4 py-3 text-[#F5E6C0] font-body text-sm text-center
-                       outline-none transition-colors
-                       focus:border-[#D4A017] focus:bg-[#F5E6C0]/07
-                       placeholder:text-[#F5E6C0]/20"
-                placeholder="admin@rubis.com"
-              />
-              <p id="email-error" class="mt-1 text-xs text-red-400 hidden" role="alert" aria-live="polite"></p>
+        <!-- Estado: verificando sesión -->
+        <div id="auth-loading" class="min-h-screen flex items-center justify-center" role="status" aria-live="polite">
+            <div class="text-center">
+                <div class="inline-block h-8 w-8 rounded-full border-2 border-brand-gold border-t-transparent animate-spin mb-4"
+                          aria-hidden="true"></div>
+                <p class="font-condensed text-brand-cream/50 uppercase tracking-widest text-sm">Verificando sesión…</p>
             </div>
+        </div>
 
-            <div>
-              <label for="login-password" class="block font-condensed font-bold text-xs uppercase tracking-[0.2em] text-[#F5E6C0]/45 mb-1.5">
-                Contraseña
-              </label>
-              <input
-                type="password"
-                id="login-password"
-                name="password"
-                autocomplete="current-password"
-                required
-                aria-required="true"
-                aria-describedby="pass-error"
-                class="w-full rounded-lg border border-[#F5E6C0]/10 bg-[#F5E6C0]/05
-                       px-4 py-3 text-[#F5E6C0] font-body text-sm text-center
-                       outline-none transition-colors
-                       focus:border-[#D4A017] focus:bg-[#F5E6C0]/07
-                       placeholder:text-[#F5E6C0]/20"
-                placeholder="••••••••"
-              />
-              <p id="pass-error" class="mt-1 text-xs text-red-400 hidden" role="alert" aria-live="polite"></p>
+        <!-- Estado: no autenticado (login) -->
+        <div id="login-panel" class="hidden min-h-screen items-center justify-center px-6 py-12">
+            <div class="w-full max-w-sm">
+
+                <!-- Logo placeholder -->
+                <div class="text-center mb-8">
+                    <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-full
+                                            bg-[#254D3C] font-display text-3xl text-brand-cream" aria-hidden="true">
+                        R
+                    </div>
+                    <h1 class="font-display font-black text-2xl text-brand-cream-light mb-1">Panel Admin</h1>
+                    <p class="text-base text-brand-cream/60 font-condensed">Rubis Hamburguesas</p>
+                </div>
+
+                <!-- Formulario de login -->
+                <form id="login-form" novalidate aria-label="Formulario de inicio de sesión">
+                    <fieldset class="space-y-4 border-none p-0 m-0">
+                        <legend class="sr-only">Credenciales de acceso</legend>
+
+                        <div>
+                            <label for="login-email" class="block font-condensed font-bold text-xs uppercase tracking-[0.2em] text-brand-cream/45 mb-1.5">
+                                Email
+                            </label>
+                            <input
+                                type="email"
+                                id="login-email"
+                                name="email"
+                                autocomplete="email"
+                                required
+                                aria-required="true"
+                                aria-describedby="email-error"
+                                class="w-full rounded-lg border bg-[#F5E6C0]/05
+                                              px-4 py-3 font-body text-sm text-center
+                                              outline-none transition-colors
+                                              focus:border-brand-gold focus:bg-[#F5E6C0]/07
+                                              placeholder:text-brand-cream/20"
+                                placeholder="admin@rubis.com"
+                            />
+                            <p id="email-error" class="mt-1 text-xs text-red-400 hidden" role="alert" aria-live="polite"></p>
+                        </div>
+
+                        <div>
+                            <label for="login-password" class="block font-condensed font-bold text-xs uppercase tracking-[0.2em] text-brand-cream/45 mb-1.5">
+                                Contraseña
+                            </label>
+                            <input
+                                type="password"
+                                id="login-password"
+                                name="password"
+                                autocomplete="current-password"
+                                required
+                                aria-required="true"
+                                aria-describedby="pass-error"
+                                class="w-full rounded-lg border text-[#F5E6C0]/70
+border-brand-cream/10 bg-[#F5E6C0]/05
+                                              px-4 py-3 text-[#F5E6C0] font-body text-sm text-center
+                                              outline-none transition-colors
+                                              focus:border-[#D4A017] focus:bg-[#F5E6C0]/07
+                                              placeholder:text-[#F5E6C0]/20"
+                                placeholder="••••••••"
+                            />
+                            <p id="pass-error" class="mt-1 text-xs text-red-400 hidden" role="alert" aria-live="polite"></p>
+                        </div>
+
+                        <!-- Error general -->
+                        <div id="login-error" class="hidden rounded-lg bg-red-900/30 border border-red-500/30 px-4 py-3 text-sm text-red-300"
+                                  role="alert" aria-live="assertive"></div>
+
+                        <button
+                            type="submit"
+                            id="login-btn"
+                            class="w-full rounded-lg bg-[#D4A017] py-3.5 font-condensed font-black
+                                          text-sm uppercase tracking-[0.15em] text-[#102419]
+                                          transition-colors duration-150 hover:bg-[#F0C040]
+                                          focus-visible:outline focus-visible:outline-3 focus-visible:outline-[#F0C040] focus-visible:outline-offset-2
+                                          disabled:opacity-50 disabled:cursor-not-allowed"
+                        >
+                            Entrar
+                        </button>
+                    </fieldset>
+                </form>
+
+                <div class="mt-6 text-center">
+                    <a href="/" class="text-xs text-[#F5E6C0]/20 hover:text-[#F5E6C0]/50 transition-colors focus-visible:text-[#F5E6C0]/50 rounded">
+                        ← Volver al menú
+                    </a>
+                </div>
             </div>
-
-            <!-- Error general -->
-            <div id="login-error" class="hidden rounded-lg bg-red-900/30 border border-red-500/30 px-4 py-3 text-sm text-red-300"
-                 role="alert" aria-live="assertive"></div>
-
-            <button
-              type="submit"
-              id="login-btn"
-              class="w-full rounded-lg bg-[#D4A017] py-3.5 font-condensed font-black
-                     text-sm uppercase tracking-[0.15em] text-[#102419]
-                     transition-colors duration-150 hover:bg-[#F0C040]
-                     focus-visible:outline focus-visible:outline-3 focus-visible:outline-[#F0C040] focus-visible:outline-offset-2
-                     disabled:opacity-50 disabled:cursor-not-allowed"
-            >
-              Entrar
-            </button>
-          </fieldset>
-        </form>
-
-        <div class="mt-6 text-center">
-          <a href="/" class="text-xs text-[#F5E6C0]/20 hover:text-[#F5E6C0]/50 transition-colors focus-visible:text-[#F5E6C0]/50 rounded">
-            ← Volver al menú
-          </a>
-        </div>
-      </div>
-    </div>
-
-    <!-- Estado: autenticado — panel CMS -->
-    <div id="cms-panel" class="hidden">
-
-      <!-- Top bar -->
-      <header class="sticky top-0 z-50 border-b border-[#D4A017]/15 bg-[#1B3A2D] px-4 sm:px-6 py-3"
-              role="banner">
-        <div class="flex items-center justify-between gap-4 max-w-5xl mx-auto">
-          <div class="flex items-center gap-3">
-            <span class="font-display font-bold text-lg text-[#FDF6E7]">Rubis <span class="text-[#D4A017]">CMS</span></span>
-          </div>
-          <div class="flex items-center gap-2">
-            <a href="/" target="_blank" rel="noopener"
-               class="btn-outline text-sm"
-               aria-label="Ver el sitio público (abre en nueva pestaña)">
-              👁 Ver sitio
-            </a>
-            <button id="logout-btn" class="btn-danger text-sm" aria-label="Cerrar sesión">
-              Salir
-            </button>
-          </div>
-        </div>
-      </header>
-
-      <!-- Tabs de navegación -->
-      <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
-        <nav aria-label="Secciones del panel de administración">
-          <div class="flex gap-1 border-b border-[#F5E6C0]/08 mb-6 overflow-x-auto" role="tablist">
-            <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-menu" id="tab-menu-btn" data-tab="tab-menu"> 🍔 Menú</button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-marca" id="tab-marca-btn"  data-tab="tab-marca">🏷 Marca</button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-config" id="tab-config-btn" data-tab="tab-config">⚙️ Config</button>
-            <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-media" id="tab-media-btn" data-tab="tab-media">🖼 Imágenes</button>
-          </div>
-        </nav>
-
-        <!-- TAB: MENÚ -->
-        <div id="tab-menu" role="tabpanel" aria-labelledby="tab-menu-btn" tabindex="0">
-          <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
-            <h2 class="font-condensed font-black uppercase tracking-widest text-xs text-[#D4A017]">
-              Items del menú
-            </h2>
-            <button id="btn-new-item" class="btn-gold">+ Nuevo item</button>
-          </div>
-
-          <!-- Filtro por categoría -->
-          <div id="cat-filter" class="flex gap-2 flex-wrap mb-4" role="group" aria-label="Filtrar por categoría"></div>
-
-          <!-- Lista de items -->
-          <div id="admin-item-list" class="space-y-2"
-               aria-label="Lista de items del menú"
-               aria-live="polite">
-            <p class="text-[#F5E6C0]/30 text-sm italic">Cargando items…</p>
-          </div>
         </div>
 
-        <!-- TAB: MARCA -->
-        <div id="tab-marca" role="tabpanel" aria-labelledby="tab-marca-btn" tabindex="0" class="hidden">
+        <!-- Estado: autenticado — panel CMS -->
+        <div id="cms-panel" class="hidden">
 
-          <!-- Logo upload -->
-          <section class="panel mb-5" aria-labelledby="logo-section-title">
-            <h2 id="logo-section-title">Logo</h2>
-            <div id="logo-upload-area"
-                 class="relative rounded-xl border-2 border-dashed border-[#F5E6C0]/12
-                        p-8 text-center cursor-pointer transition-colors
-                        hover:border-[#D4A017] hover:bg-[#D4A017]/04"
-                 tabindex="0"
-                 role="button"
-                 aria-label="Subir nuevo logo — hace click o presioná Enter">
-              <input type="file" id="logo-file" accept="image/jpeg,image/png,image/webp"
-                     class="sr-only" aria-label="Seleccionar archivo de logo" />
-              <div id="logo-preview-wrap">
-                <div class="mx-auto mb-3 h-24 w-24 rounded-full bg-[#F5E6C0]/05
-                            border-2 border-[#F5E6C0]/12 flex items-center justify-center text-4xl"
-                     aria-hidden="true">🍔</div>
-                <p class="font-condensed font-bold text-sm text-[#D4A017]">Subir logo</p>
-                <p class="text-xs text-[#F5E6C0]/35 mt-1">PNG, JPG, WEBP — recomendado 400×400px</p>
-              </div>
-            </div>
-          </section>
+            <!-- Top bar -->
+            <header class="sticky top-0 z-50 border-b border-[#D4A017]/15 bg-[#1B3A2D] px-4 sm:px-6 py-3"
+                            role="banner">
+                <div class="flex items-center justify-between gap-4 max-w-5xl mx-auto">
+                    <div class="flex items-center gap-3">
+                        <span class="font-display font-bold text-lg text-brand-cream-light">Rubis <span class="text-[#D4A017]">CMS</span></span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <a href="/" target="_blank" rel="noopener"
+                              class="btn-outline text-sm"
+                              aria-label="Ver el sitio público (abre en nueva pestaña)">
+                            Ver sitio
+                        </a>
+                        <button id="logout-btn" class="btn-danger text-sm" aria-label="Cerrar sesión">
+                            Salir
+                        </button>
+                    </div>
+                </div>
+            </header>
 
-          <!-- Información de marca -->
-          <section class="panel" aria-labelledby="brand-section-title">
-            <h2 id="brand-section-title">Información de marca</h2>
-            <form id="brand-form" novalidate aria-label="Formulario de información de marca">
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-                <div class="fg">
-                  <label for="brand-name">Nombre del negocio</label>
-                  <input type="text" id="brand-name" placeholder="RUBIS" required aria-required="true" />
+            <!-- Tabs de navegación -->
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 pt-6">
+                <nav aria-label="Secciones del panel de administración">
+                    <div class="flex gap-1 border-b border-[#F5E6C0]/08 mb-6 overflow-x-auto" role="tablist">
+                        <button class="tab-btn active" role="tab" aria-selected="true" aria-controls="tab-menu" id="tab-menu-btn" data-tab="tab-menu">Menú</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-marca" id="tab-marca-btn"  data-tab="tab-marca">Marca</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-config" id="tab-config-btn" data-tab="tab-config">Config</button>
+                        <button class="tab-btn" role="tab" aria-selected="false" aria-controls="tab-media" id="tab-media-btn" data-tab="tab-media">Imágenes</button>
+                    </div>
+                </nav>
+
+                <!-- TAB: MENÚ -->
+                <div id="tab-menu" role="tabpanel" aria-labelledby="tab-menu-btn" tabindex="0">
+                    <div class="flex items-center justify-between mb-5 flex-wrap gap-3">
+                        <h2 class="font-display text-2xl font-black text-brand-cream-light">
+                            Items del menú
+                        </h2>
+                        <button id="btn-new-item" class="btn-gold">+ Nuevo item</button>
+                    </div>
+
+                    <!-- Filtro por categoría -->
+                    <div id="cat-filter" class="flex gap-2 flex-wrap mb-4" role="group" aria-label="Filtrar por categoría"></div>
+
+                    <!-- Lista de items -->
+                    <div id="admin-item-list" class="space-y-2"
+                              aria-label="Lista de items del menú"
+                              aria-live="polite">
+                        <p class="text-[#F5E6C0]/30 text-sm italic">Cargando items…</p>
+                    </div>
                 </div>
-                <div class="fg">
-                  <label for="brand-sub">Sub-nombre / tipo</label>
-                  <input type="text" id="brand-sub" placeholder="Hamburguesas" />
+
+                <!-- TAB: MARCA -->
+                <div id="tab-marca" role="tabpanel" aria-labelledby="tab-marca-btn" tabindex="0" class="hidden">
+
+                    <!-- Logo upload -->
+                    <section class="panel mb-5" aria-labelledby="logo-section-title">
+                        <h2 id="logo-section-title">Logo</h2>
+                        <div id="logo-upload-area"
+                                  class="relative rounded-xl border-2 border-dashed border-[#F5E6C0]/12
+                                                p-8 text-center cursor-pointer transition-colors
+                                                hover:border-[#D4A017] hover:bg-[#D4A017]/04"
+                                  tabindex="0"
+                                  role="button"
+                                  aria-label="Subir nuevo logo — hace click o presioná Enter">
+                            <input type="file" id="logo-file" accept="image/jpeg,image/png,image/webp"
+                                          class="sr-only" aria-label="Seleccionar archivo de logo" />
+                            <div id="logo-preview-wrap">
+                                <div class="mx-auto mb-3 h-24 w-24 rounded-full bg-[#F5E6C0]/05
+                                                        border-2 border-[#F5E6C0]/12 flex items-center justify-center text-4xl"
+                                          aria-hidden="true">R</div>
+                                <p class="font-condensed font-bold text-sm text-[#D4A017]">Subir logo</p>
+                                <p class="text-xs text-[#F5E6C0]/35 mt-1">PNG, JPG, WEBP — recomendado 400×400px</p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Información de marca -->
+                    <section class="panel" aria-labelledby="brand-section-title">
+                        <h2 id="brand-section-title">Información de marca</h2>
+                        <form id="brand-form" novalidate aria-label="Formulario de información de marca">
+                            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                                <div class="fg">
+                                    <label for="brand-name">Nombre del negocio</label>
+                                    <input type="text" id="brand-name" placeholder="RUBIS" required aria-required="true" />
+                                </div>
+                                <div class="fg">
+                                    <label for="brand-sub">Sub-nombre / tipo</label>
+                                    <input type="text" id="brand-sub" placeholder="Hamburguesas" />
+                                </div>
+                                <div class="fg sm:col-span-2">
+                                    <label for="brand-slogan">Slogan</label>
+                                    <input type="text" id="brand-slogan" placeholder="Smash Burgers · 100% Casero" />
+                                </div>
+                                <div class="fg">
+                                    <label for="brand-address">Dirección</label>
+                                    <input type="text" id="brand-address" placeholder="Paso de Uspallata 2405, Grand Bourg" />
+                                </div>
+                                <div class="fg">
+                                    <label for="brand-instagram">Instagram (sin @)</label>
+                                    <input type="text" id="brand-instagram" placeholder="rubis.burger" />
+                                </div>
+                                <div class="fg">
+                                    <label for="brand-wsp-number">WhatsApp (código de país sin +)</label>
+                                    <input type="tel" id="brand-wsp-number" placeholder="5491154797171" pattern="[0-9]{10,15}"
+                                                  aria-describedby="wsp-hint" />
+                                    <p id="wsp-hint" class="mt-1 text-xs text-[#F5E6C0]/35">Ej: 5491154797171 (54 = Argentina)</p>
+                                </div>
+                                <div class="fg">
+                                    <label for="brand-wsp-msg">Mensaje de WhatsApp</label>
+                                    <input type="text" id="brand-wsp-msg" placeholder="Hola! Quiero hacer un pedido" />
+                                </div>
+                                <div class="fg sm:col-span-2">
+                                    <label for="brand-categories">Categorías del menú (separadas por coma)</label>
+                                    <input type="text" id="brand-categories" placeholder="Hamburguesas, Extras, Bebidas" />
+                                </div>
+                            </div>
+                            <div class="flex justify-end">
+                                <button type="submit" class="btn-gold">Guardar marca</button>
+                            </div>
+                        </form>
+                    </section>
                 </div>
-                <div class="fg sm:col-span-2">
-                  <label for="brand-slogan">Slogan</label>
-                  <input type="text" id="brand-slogan" placeholder="Smash Burgers · 100% Casero" />
+
+                <!-- TAB: CONFIG -->
+                <div id="tab-config" role="tabpanel" aria-labelledby="tab-config-btn" tabindex="0" class="hidden">
+                    <section class="panel" aria-labelledby="config-section-title">
+                        <h2 id="config-section-title">Exportar / Importar datos</h2>
+                        <div class="info-banner mb-5">
+                            <strong class="text-[#F0C040]">Tip:</strong>
+                            Exportá los datos para hacer un respaldo. Para migrar a otro dispositivo, importá el archivo JSON.
+                        </div>
+                        <div class="flex gap-3 flex-wrap">
+                            <button id="btn-export" class="btn-outline">Exportar JSON</button>
+                            <label class="btn-outline cursor-pointer">
+                                Importar JSON
+                                <input type="file" accept=".json" id="import-file" class="sr-only"
+                                              aria-label="Seleccionar archivo JSON para importar" />
+                            </label>
+                        </div>
+                    </section>
                 </div>
-                <div class="fg">
-                  <label for="brand-address">Dirección</label>
-                  <input type="text" id="brand-address" placeholder="Paso de Uspallata 2405, Grand Bourg" />
+
+                <!-- TAB: IMÁGENES -->
+                <div id="tab-media" role="tabpanel" aria-labelledby="tab-media-btn" tabindex="0" class="hidden">
+
+                    <div class="info-banner mb-5">
+                        Seleccioná qué imagen usar para cada slot. Las imágenes deben estar en
+                        <strong class="text-[#F0C040]">/public/images/</strong> del proyecto.
+                    </div>
+
+                    <!-- Logo -->
+                    <section class="panel" aria-labelledby="media-logo-title">
+                        <h2 id="media-logo-title">Logo</h2>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <div class="fg">
+                                <label for="media-logo-url">Ruta de la imagen</label>
+                                <input type="text" id="media-logo-url" placeholder="/images/logo.jpg" />
+                            </div>
+                            <div class="fg">
+                                <label for="media-logo-alt">Texto alternativo</label>
+                                <input type="text" id="media-logo-alt" placeholder="Logo de Rubis Hamburguesas" />
+                            </div>
+                        </div>
+                        <div id="media-logo-preview" class="mb-4 hidden">
+                            <img id="media-logo-img" src="" alt="" class="h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
+                        </div>
+                        <button onclick="saveMedia('logo')" class="btn-gold">Guardar logo</button>
+                    </section>
+
+                    <!-- Social -->
+                    <section class="panel" aria-labelledby="media-social-title">
+                        <h2 id="media-social-title">Imagen para redes sociales</h2>
+                        <p class="text-xs text-[#F5E6C0]/40 mb-4">
+                            Se usa cuando alguien comparte el link del sitio en WhatsApp, Instagram, etc.
+                            Recomendado: 1200×630px.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <div class="fg">
+                                <label for="media-social-url">Ruta de la imagen</label>
+                                <input type="text" id="media-social-url" placeholder="/images/social.jpg" />
+                            </div>
+                            <div class="fg">
+                                <label for="media-social-alt">Descripción</label>
+                                <input type="text" id="media-social-alt" placeholder="Rubis Hamburguesas - Smash Burgers" />
+                            </div>
+                        </div>
+                        <div id="media-social-preview" class="mb-4 hidden">
+                            <img id="media-social-img" src="" alt="" class="rounded-xl object-cover w-full max-w-sm border text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+border-brand-cream/10" />
+                        </div>
+                        <button onclick="saveMedia('social')" class="btn-gold">Guardar imagen social</button>
+                    </section>
+
+                    <!-- Decorativa -->
+                    <section class="panel" aria-labelledby="media-deco-title">
+                        <h2 id="media-deco-title">Imagen decorativa</h2>
+                        <p class="text-xs text-[#F5E6C0]/40 mb-4">
+                            Imagen sin fondo (PNG). Configurada para el footer — activala cuando estés listo.
+                        </p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                            <div class="fg">
+                                <label for="media-deco-url">Ruta de la imagen</label>
+                                <input type="text" id="media-deco-url" placeholder="/images/decorative.png" />
+                            </div>
+                            <div class="fg">
+                                <label for="media-deco-alt">Descripción</label>
+                                <input type="text" id="media-deco-alt" placeholder="Rubis Hamburguesas" />
+                            </div>
+                        </div>
+                        <div id="media-deco-preview" class="mb-4 hidden">
+                            <img id="media-deco-img" src="" alt=""
+                                      class="max-h-32 object-contain rounded-xl border text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+border-brand-cream/10 p-2" />
+                        </div>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+text-brand-cream/70 mb-4">
+                            <input type="checkbox" id="media-deco-active" class="accent-[#D4A017] h-4 w-4" />
+                            <span>Mostrar en el footer</span>
+                        </label>
+                        <button onclick="saveMedia('decorative')" class="btn-gold">Guardar imagen decorativa</button>
+                    </section>
+
                 </div>
-                <div class="fg">
-                  <label for="brand-instagram">Instagram (sin @)</label>
-                  <input type="text" id="brand-instagram" placeholder="rubis.burger" />
+
+            </div><!-- /max-w -->
+        </div><!-- /cms-panel -->
+    </div><!-- /admin-root -->
+
+    <!-- ── MODAL: Crear / Editar item ─────────────────────────────── -->
+    <div id="item-modal"
+              class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
+              role="dialog"
+              aria-modal="true"
+              aria-labelledby="modal-title">
+        <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl
+                                bg-[#102419] border text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+border-brand-cream/10 p-6"
+                  role="document">
+            <h3 id="modal-title" class="font-display font-bold text-2xl text-[#F0C040] mb-5">Nuevo item</h3>
+
+            <form id="item-form" novalidate aria-label="Formulario de item del menú">
+                <input type="hidden" id="item-id" />
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
+                    <div class="fg">
+                        <label for="item-name">Nombre <span aria-hidden="true">*</span></label>
+                        <input type="text" id="item-name" required aria-required="true"
+                                      aria-describedby="item-name-error" placeholder="Ej: Clásica" />
+                        <p id="item-name-error" class="mt-1 text-xs text-red-400 hidden" role="alert"></p>
+                    </div>
+                    <div class="fg">
+                        <label for="item-price">Precio (opcional)</label>
+                        <input type="text" id="item-price" placeholder="Ej: $2.500" />
+                    </div>
+                    <div class="fg sm:col-span-2">
+                        <label for="item-desc">Descripción / ingredientes</label>
+                        <textarea id="item-desc" rows="3" placeholder="Medallón de carne 120g, cheddar, lechuga…"></textarea>
+                    </div>
+                    <div class="fg sm:col-span-2">
+                        <label for="item-image">Imagen del producto (opcional)</label>
+                        <input type="text" id="item-image" placeholder="/items/clasica.jpg" />
+                        <div id="item-image-preview" class="mt-2 hidden">
+                            <img id="item-image-img" src="" alt=""
+                                      class="h-28 w-28 rounded-xl object-cover border text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+border-brand-cream/10" />
+                        </div>
+                    </div>
+                    <div class="fg">
+                        <label for="item-category">Categoría</label>
+                        <select id="item-category" aria-label="Seleccionar categoría del item"></select>
+                    </div>
+                    <div class="fg">
+                        <label for="item-tag">Etiqueta (chip)</label>
+                        <input type="text" id="item-tag" placeholder="Ej: Especial, Nuevo" />
+                    </div>
                 </div>
-                <div class="fg">
-                  <label for="brand-wsp-number">WhatsApp (código de país sin +)</label>
-                  <input type="tel" id="brand-wsp-number" placeholder="5491154797171" pattern="[0-9]{10,15}"
-                         aria-describedby="wsp-hint" />
-                  <p id="wsp-hint" class="mt-1 text-xs text-[#F5E6C0]/35">Ej: 5491154797171 (54 = Argentina)</p>
+
+                <fieldset class="border border-[#F5E6C0]/08 rounded-lg p-4 mb-4">
+                    <legend class="font-condensed text-base font-bold text-[#F0C040] px-2">
+                        Opciones
+                    </legend>
+                    <div class="space-y-3 mt-2">
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+text-brand-cream/70">
+                            <input type="checkbox" id="item-featured" class="accent-[#D4A017] h-4 w-4" />
+                            <span>Destacado — ocupa todo el ancho</span>
+                        </label>
+                        <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+text-brand-cream/70">
+                            <input type="checkbox" id="item-available" class="accent-[#D4A017] h-4 w-4" checked />
+                            <span>Disponible en el menú</span>
+                        </label>
+                    </div>
+                </fieldset>
+
+                <div class="flex gap-3 justify-end">
+                    <button type="button" id="modal-cancel" class="btn-ghost">Cancelar</button>
+                    <button type="submit" class="btn-gold">Guardar</button>
                 </div>
-                <div class="fg">
-                  <label for="brand-wsp-msg">Mensaje de WhatsApp</label>
-                  <input type="text" id="brand-wsp-msg" placeholder="Hola! Quiero hacer un pedido 🍔" />
-                </div>
-                <div class="fg sm:col-span-2">
-                  <label for="brand-categories">Categorías del menú (separadas por coma)</label>
-                  <input type="text" id="brand-categories" placeholder="Hamburguesas, Extras, Bebidas" />
-                </div>
-              </div>
-              <div class="flex justify-end">
-                <button type="submit" class="btn-gold">Guardar marca</button>
-              </div>
             </form>
-          </section>
         </div>
-
-        <!-- TAB: CONFIG -->
-        <div id="tab-config" role="tabpanel" aria-labelledby="tab-config-btn" tabindex="0" class="hidden">
-          <section class="panel" aria-labelledby="config-section-title">
-            <h2 id="config-section-title">Exportar / Importar datos</h2>
-            <div class="info-banner mb-5">
-              <strong class="text-[#F0C040]">Tip:</strong>
-              Exportá los datos para hacer un respaldo. Para migrar a otro dispositivo, importá el archivo JSON.
-            </div>
-            <div class="flex gap-3 flex-wrap">
-              <button id="btn-export" class="btn-outline">⬇ Exportar JSON</button>
-              <label class="btn-outline cursor-pointer">
-                ⬆ Importar JSON
-                <input type="file" accept=".json" id="import-file" class="sr-only"
-                       aria-label="Seleccionar archivo JSON para importar" />
-              </label>
-            </div>
-          </section>
-        </div>
-
-        <!-- TAB: IMÁGENES -->
-        <div id="tab-media" role="tabpanel" aria-labelledby="tab-media-btn" tabindex="0" class="hidden">
-
-          <div class="info-banner mb-5">
-            Seleccioná qué imagen usar para cada slot. Las imágenes deben estar en
-            <strong class="text-[#F0C040]">/public/images/</strong> del proyecto.
-          </div>
-
-          <!-- Logo -->
-          <section class="panel" aria-labelledby="media-logo-title">
-            <h2 id="media-logo-title">Logo</h2>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div class="fg">
-                <label for="media-logo-url">Ruta de la imagen</label>
-                <input type="text" id="media-logo-url" placeholder="/images/logo.jpg" />
-              </div>
-              <div class="fg">
-                <label for="media-logo-alt">Texto alternativo</label>
-                <input type="text" id="media-logo-alt" placeholder="Logo de Rubis Hamburguesas" />
-              </div>
-            </div>
-            <div id="media-logo-preview" class="mb-4 hidden">
-              <img id="media-logo-img" src="" alt="" class="h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
-            </div>
-            <button onclick="saveMedia('logo')" class="btn-gold">Guardar logo</button>
-          </section>
-
-          <!-- Social -->
-          <section class="panel" aria-labelledby="media-social-title">
-            <h2 id="media-social-title">Imagen para redes sociales</h2>
-            <p class="text-xs text-[#F5E6C0]/40 mb-4">
-              Se usa cuando alguien comparte el link del sitio en WhatsApp, Instagram, etc.
-              Recomendado: 1200×630px.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div class="fg">
-                <label for="media-social-url">Ruta de la imagen</label>
-                <input type="text" id="media-social-url" placeholder="/images/social.jpg" />
-              </div>
-              <div class="fg">
-                <label for="media-social-alt">Descripción</label>
-                <input type="text" id="media-social-alt" placeholder="Rubis Hamburguesas - Smash Burgers" />
-              </div>
-            </div>
-            <div id="media-social-preview" class="mb-4 hidden">
-              <img id="media-social-img" src="" alt="" class="rounded-xl object-cover w-full max-w-sm border border-[#F5E6C0]/10" />
-            </div>
-            <button onclick="saveMedia('social')" class="btn-gold">Guardar imagen social</button>
-          </section>
-
-          <!-- Decorativa -->
-          <section class="panel" aria-labelledby="media-deco-title">
-            <h2 id="media-deco-title">Imagen decorativa</h2>
-            <p class="text-xs text-[#F5E6C0]/40 mb-4">
-              Imagen sin fondo (PNG). Configurada para el footer — activala cuando estés listo.
-            </p>
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-              <div class="fg">
-                <label for="media-deco-url">Ruta de la imagen</label>
-                <input type="text" id="media-deco-url" placeholder="/images/decorative.png" />
-              </div>
-              <div class="fg">
-                <label for="media-deco-alt">Descripción</label>
-                <input type="text" id="media-deco-alt" placeholder="Rubis Hamburguesas" />
-              </div>
-            </div>
-            <div id="media-deco-preview" class="mb-4 hidden">
-              <img id="media-deco-img" src="" alt=""
-                   class="max-h-32 object-contain rounded-xl border border-[#F5E6C0]/10 p-2" />
-            </div>
-            <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70 mb-4">
-              <input type="checkbox" id="media-deco-active" class="accent-[#D4A017] h-4 w-4" />
-              <span>Mostrar en el footer</span>
-            </label>
-            <button onclick="saveMedia('decorative')" class="btn-gold">Guardar imagen decorativa</button>
-          </section>
-
-        </div>
-
-      </div><!-- /max-w -->
-    </div><!-- /cms-panel -->
-  </div><!-- /admin-root -->
-
-  <!-- ── MODAL: Crear / Editar item ─────────────────────────────── -->
-  <div id="item-modal"
-       class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm"
-       role="dialog"
-       aria-modal="true"
-       aria-labelledby="modal-title">
-    <div class="w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-2xl
-                bg-[#102419] border border-[#F5E6C0]/10 p-6"
-         role="document">
-      <h3 id="modal-title" class="font-display font-bold text-2xl text-[#F0C040] mb-5">Nuevo item</h3>
-
-      <form id="item-form" novalidate aria-label="Formulario de item del menú">
-        <input type="hidden" id="item-id" />
-
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-4">
-          <div class="fg">
-            <label for="item-name">Nombre <span aria-hidden="true">*</span></label>
-            <input type="text" id="item-name" required aria-required="true"
-                   aria-describedby="item-name-error" placeholder="Ej: Clásica" />
-            <p id="item-name-error" class="mt-1 text-xs text-red-400 hidden" role="alert"></p>
-          </div>
-          <div class="fg">
-            <label for="item-price">Precio (opcional)</label>
-            <input type="text" id="item-price" placeholder="Ej: $2.500" />
-          </div>
-          <div class="fg sm:col-span-2">
-            <label for="item-desc">Descripción / ingredientes</label>
-            <textarea id="item-desc" rows="3" placeholder="Medallón de carne 120g, cheddar, lechuga…"></textarea>
-          </div>
-          <div class="fg sm:col-span-2">
-            <label for="item-image">Imagen del producto (opcional)</label>
-            <input type="text" id="item-image" placeholder="/items/clasica.jpg" />
-            <div id="item-image-preview" class="mt-2 hidden">
-              <img id="item-image-img" src="" alt=""
-                   class="h-28 w-28 rounded-xl object-cover border border-[#F5E6C0]/10" />
-            </div>
-          </div>
-          <div class="fg">
-            <label for="item-category">Categoría</label>
-            <select id="item-category" aria-label="Seleccionar categoría del item"></select>
-          </div>
-          <div class="fg">
-            <label for="item-tag">Etiqueta (chip)</label>
-            <input type="text" id="item-tag" placeholder="Ej: Especial, Nuevo" />
-          </div>
-        </div>
-
-        <fieldset class="border border-[#F5E6C0]/08 rounded-lg p-4 mb-4">
-          <legend class="font-condensed font-bold text-xs uppercase tracking-wider text-[#D4A017] px-2">
-            Opciones
-          </legend>
-          <div class="space-y-3 mt-2">
-            <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70">
-              <input type="checkbox" id="item-featured" class="accent-[#D4A017] h-4 w-4" />
-              <span>Destacado — ocupa todo el ancho</span>
-            </label>
-            <label class="flex items-center gap-3 cursor-pointer text-sm text-[#F5E6C0]/70">
-              <input type="checkbox" id="item-available" class="accent-[#D4A017] h-4 w-4" checked />
-              <span>Disponible en el menú</span>
-            </label>
-          </div>
-        </fieldset>
-
-        <div class="flex gap-3 justify-end">
-          <button type="button" id="modal-cancel" class="btn-ghost">Cancelar</button>
-          <button type="submit" class="btn-gold">Guardar</button>
-        </div>
-      </form>
     </div>
-  </div>
 
-  <!-- Toast de feedback -->
-  <div id="toast"
-       class="fixed bottom-5 right-5 z-[9999] translate-x-[130%] transition-transform duration-300
-              rounded-xl border border-[#F5E6C0]/10 bg-[#1B3A2D] px-5 py-3.5 text-sm text-[#F5E6C0]
-              shadow-[0_8px_30px_rgba(0,0,0,0.5)] max-w-xs"
-       role="status"
-       aria-live="polite"
-       aria-atomic="true">
-  </div>
+    <!-- Toast de feedback -->
+    <div id="toast"
+              class="fixed bottom-5 right-5 z-[9999] translate-x-[130%] transition-transform duration-300
+                            rounded-xl border text-[#F5E6C0]/70
+text-[#F5E6C0]/70
+border-brand-cream/10 bg-[#1B3A2D] px-5 py-3.5 text-sm text-[#F5E6C0]
+                            shadow-[0_8px_30px_rgba(0,0,0,0.5)] max-w-xs"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true">
+    </div>
 </BaseLayout>
 
 <!-- ═══ ESTILOS ESPECÍFICOS DEL ADMIN ═══ -->
 <style>
-  @reference "../../styles/global.css";
+    @reference "../../styles/global.css";
 
-  .btn-gold {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
-    background: #D4A017; color: #102419; border: 2px solid #D4A017;
-    transition: colors 0.15s; cursor: pointer;
-  }
-  .btn-gold:hover { background: #F0C040; border-color: #F0C040; }
-  .btn-gold:focus-visible { outline: 2px solid #F0C040; outline-offset: 2px; }
+    .btn-gold {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+        letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
+        background: #D4A017; color: #102419; border: 2px solid #D4A017;
+        transition: colors 0.15s; cursor: pointer;
+    }
+    .btn-gold:hover { background: #F0C040; border-color: #F0C040; }
+    .btn-gold:focus-visible { outline: 2px solid #F0C040; outline-offset: 2px; }
 
-  .btn-outline {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
-    background: transparent; color: #F5E6C0; border: 2px solid rgba(245,230,192,0.25);
-    transition: border-color 0.15s; cursor: pointer;
-  }
-  .btn-outline:hover { border-color: #F5E6C0; }
+    .btn-outline {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+        letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
+        background: transparent; color: #F5E6C0; border: 2px solid rgba(245,230,192,0.25);
+        transition: border-color 0.15s; cursor: pointer;
+    }
+    .btn-outline:hover { border-color: #F5E6C0; }
 
-  .btn-danger {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
-    background: #7f1d1d; color: white; border: 2px solid #7f1d1d;
-    transition: background 0.15s; cursor: pointer;
-  }
-  .btn-danger:hover { background: #991b1b; }
+    .btn-danger {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+        letter-spacing: 0.05em; padding: 0.625rem 1.25rem; border-radius: 0.5rem;
+        background: #7f1d1d; color: white; border: 2px solid #7f1d1d;
+        transition: background 0.15s; cursor: pointer;
+    }
+    .btn-danger:hover { background: #991b1b; }
 
-  .btn-ghost {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
-    letter-spacing: 0.05em; padding: 0.625rem 1rem; border-radius: 0.5rem;
-    background: transparent; color: rgba(245,230,192,0.4); border: none;
-    transition: color 0.15s; cursor: pointer;
-  }
-  .btn-ghost:hover { color: #F5E6C0; }
+    .btn-ghost {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.875rem; text-transform: uppercase;
+        letter-spacing: 0.05em; padding: 0.625rem 1rem; border-radius: 0.5rem;
+        background: transparent; color: rgba(245,230,192,0.4); border: none;
+        transition: color 0.15s; cursor: pointer;
+    }
+    .btn-ghost:hover { color: #F5E6C0; }
 
-  .panel {
-    background: rgba(245,230,192,0.03);
-    border: 1px solid rgba(245,230,192,0.07);
-    border-radius: 1rem; padding: 1.25rem; margin-bottom: 1rem;
-  }
-  .panel h2 {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 900; font-size: 0.75rem; text-transform: uppercase;
-    letter-spacing: 0.3em; color: #D4A017; margin-bottom: 1rem;
-  }
+    .panel {
+        background: rgba(245,230,192,0.03);
+        border: 1px solid rgba(245,230,192,0.07);
+        border-radius: 1rem; padding: 1.25rem; margin-bottom: 1rem;
+    }
+    .panel h2 {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 900; font-size: 0.75rem; text-transform: uppercase;
+        letter-spacing: 0.3em; color: #D4A017; margin-bottom: 1rem;
+    }
 
-  .fg label {
-    display: block;
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.75rem; text-transform: uppercase;
-    letter-spacing: 0.2em; color: rgba(245,230,192,0.45); margin-bottom: 0.375rem;
-  }
-  .fg input, .fg textarea, .fg select {
-    width: 100%; border-radius: 0.5rem;
-    border: 1px solid rgba(245,230,192,0.10);
-    background: rgba(245,230,192,0.05);
-    padding: 0.625rem 0.875rem; color: #F5E6C0;
-    font-family: 'Barlow', system-ui, sans-serif;
-    font-size: 0.875rem; outline: none;
-    transition: border-color 0.15s, background 0.15s;
-  }
-  .fg input:focus, .fg textarea:focus, .fg select:focus {
-    border-color: #D4A017;
-    background: rgba(245,230,192,0.07);
-  }
-  .fg select option { background: #102419; }
+    .fg label {
+        display: block;
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.75rem; text-transform: uppercase;
+        letter-spacing: 0.2em; color: rgba(245,230,192,0.45); margin-bottom: 0.375rem;
+    }
+    .fg input, .fg textarea, .fg select {
+        width: 100%; border-radius: 0.5rem;
+        border: 1px solid rgba(245,230,192,0.10);
+        background: rgba(245,230,192,0.05);
+        padding: 0.625rem 0.875rem; color: #F5E6C0;
+        font-family: 'Nunito Sans', system-ui, sans-serif;
+        font-size: 0.875rem; outline: none;
+        transition: border-color 0.15s, background 0.15s;
+    }
+    .fg input:focus, .fg textarea:focus, .fg select:focus {
+        border-color: #D4A017;
+        background: rgba(245,230,192,0.07);
+    }
+    .fg select option { background: #102419; }
 
-  .tab-btn {
-    font-family: 'Barlow Condensed', system-ui, sans-serif;
-    font-weight: 700; font-size: 0.75rem; text-transform: uppercase;
-    letter-spacing: 0.12em; padding: 0.625rem 1rem;
-    cursor: pointer; border: none; background: transparent;
-    color: rgba(245,230,192,0.35); border-bottom: 2px solid transparent;
-    margin-bottom: -1px; transition: all 0.15s; white-space: nowrap;
-  }
-  .tab-btn.active { color: #F0C040; border-bottom-color: #D4A017; }
+    .tab-btn {
+        font-family: 'Oswald', system-ui, sans-serif;
+        font-weight: 700; font-size: 0.75rem; text-transform: uppercase;
+        letter-spacing: 0.12em; padding: 0.625rem 1rem;
+        cursor: pointer; border: none; background: transparent;
+        color: rgba(245,230,192,0.35); border-bottom: 2px solid transparent;
+        margin-bottom: -1px; transition: all 0.15s; white-space: nowrap;
+    }
+    .tab-btn.active { color: #F0C040; border-bottom-color: #D4A017; }
 
-  .info-banner {
-    background: rgba(212,160,23,0.07);
-    border: 1px solid rgba(212,160,23,0.18);
-    border-radius: 0.75rem; padding: 0.75rem 1rem;
-    font-size: 0.75rem; color: rgba(245,230,192,0.65); line-height: 1.6;
-  }
+    .info-banner {
+        background: rgba(212,160,23,0.07);
+        border: 1px solid rgba(212,160,23,0.18);
+        border-radius: 0.75rem; padding: 0.75rem 1rem;
+        font-size: 0.75rem; color: rgba(245,230,192,0.65); line-height: 1.6;
+    }
 </style>
 
 <!-- ═══ JAVASCRIPT: Firebase Auth + Firestore (cliente) ═══ -->
 <script>
 import { firebaseApp }          from '@infra/firebase/config';
 import {
-  getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
+    getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged
 } from 'firebase/auth';
 import {
-  getFirestore, collection, getDocs, doc, getDoc,
-  addDoc, updateDoc, deleteDoc, setDoc, writeBatch, serverTimestamp,
-  query, orderBy,
+    getFirestore, collection, getDocs, doc, getDoc,
+    addDoc, updateDoc, deleteDoc, setDoc, writeBatch, serverTimestamp,
+    query, orderBy,
 } from 'firebase/firestore';
 
 // ─── Init ──────────────────────────────────────────────────────────
@@ -544,186 +560,186 @@ let activeTab              = 'tab-menu';
 void activeTab; 
 // ─── Auth listener ─────────────────────────────────────────────────
 onAuthStateChanged(auth, (user) => {
-  $('auth-loading').classList.add('hidden');
-  if (user) {
-    $('login-panel').classList.add('hidden');
-    $('cms-panel').classList.remove('hidden');
-    loadData();
-  } else {
-    $('login-panel').classList.remove('hidden');
-    $('login-panel').classList.add('flex');
-    $('cms-panel').classList.add('hidden');
-  }
+    $('auth-loading').classList.add('hidden');
+    if (user) {
+        $('login-panel').classList.add('hidden');
+        $('cms-panel').classList.remove('hidden');
+        loadData();
+    } else {
+        $('login-panel').classList.remove('hidden');
+        $('login-panel').classList.add('flex');
+        $('cms-panel').classList.add('hidden');
+    }
 });
 
 // ─── Login ─────────────────────────────────────────────────────────
 $('login-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const email = ($('login-email') as HTMLInputElement).value.trim();
-  const pass  = ($('login-password') as HTMLInputElement).value;
-  const btn   = $('login-btn') as HTMLButtonElement;
-  const errEl = $('login-error');
+    e.preventDefault();
+    const email = ($('login-email') as HTMLInputElement).value.trim();
+    const pass  = ($('login-password') as HTMLInputElement).value;
+    const btn   = $('login-btn') as HTMLButtonElement;
+    const errEl = $('login-error');
 
-  errEl.classList.add('hidden');
-  btn.disabled    = true;
-  btn.textContent = 'Entrando…';
+    errEl.classList.add('hidden');
+    btn.disabled    = true;
+    btn.textContent = 'Entrando…';
 
-  try {
-    await signInWithEmailAndPassword(auth, email, pass);
-  } catch (err: any) {
-    errEl.textContent = mapAuthError(err.code);
-    errEl.classList.remove('hidden');
-  } finally {
-    btn.disabled    = false;
-    btn.textContent = 'Entrar';
-  }
+    try {
+        await signInWithEmailAndPassword(auth, email, pass);
+    } catch (err: any) {
+        errEl.textContent = mapAuthError(err.code);
+        errEl.classList.remove('hidden');
+    } finally {
+        btn.disabled    = false;
+        btn.textContent = 'Entrar';
+    }
 });
 
 $('logout-btn').addEventListener('click', () => signOut(auth));
 
 function mapAuthError(code: string): string {
-  const map: Record<string, string> = {
-    'auth/user-not-found':     'Email no registrado',
-    'auth/wrong-password':     'Contraseña incorrecta',
-    'auth/invalid-email':      'Email inválido',
-    'auth/too-many-requests':  'Demasiados intentos. Esperá unos minutos.',
-    'auth/invalid-credential': 'Email o contraseña incorrectos',
-  };
-  return map[code] ?? 'Error al iniciar sesión. Intentá de nuevo.';
+    const map: Record<string, string> = {
+        'auth/user-not-found':     'Email no registrado',
+        'auth/wrong-password':     'Contraseña incorrecta',
+        'auth/invalid-email':      'Email inválido',
+        'auth/too-many-requests':  'Demasiados intentos. Esperá unos minutos.',
+        'auth/invalid-credential': 'Email o contraseña incorrectos',
+    };
+    return map[code] ?? 'Error al iniciar sesión. Intentá de nuevo.';
 }
 
 // ─── Load data ─────────────────────────────────────────────────────
 async function loadData() {
-  await Promise.all([loadItems(), loadBrand(), loadMedia()]);
+    await Promise.all([loadItems(), loadBrand(), loadMedia()]);
 }
 
 async function loadItems() {
-  const snap = await getDocs(query(collection(db, 'menu_items'), orderBy('order')));
-  currentItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
-  renderItemList();
-  renderCatFilter();
+    const snap = await getDocs(query(collection(db, 'menu_items'), orderBy('order')));
+    currentItems = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    renderItemList();
+    renderCatFilter();
 }
 
 async function loadBrand() {
-  const snap = await getDoc(doc(db, 'config/brand'));
-  currentBrand = snap.exists() ? snap.data() : getDefaultBrand();
-  populateBrandForm();
+    const snap = await getDoc(doc(db, 'config/brand'));
+    currentBrand = snap.exists() ? snap.data() : getDefaultBrand();
+    populateBrandForm();
 }
 
 // ─── Tabs ──────────────────────────────────────────────────────────
 document.querySelectorAll<HTMLButtonElement>('.tab-btn').forEach(btn => {
-  btn.addEventListener('click', () => {
-    const tabId = btn.dataset.tab!;
-    document.querySelectorAll('.tab-btn').forEach(b => {
-      b.classList.remove('active');
-      b.setAttribute('aria-selected', 'false');
+    btn.addEventListener('click', () => {
+        const tabId = btn.dataset.tab!;
+        document.querySelectorAll('.tab-btn').forEach(b => {
+            b.classList.remove('active');
+            b.setAttribute('aria-selected', 'false');
+        });
+        document.querySelectorAll('[role="tabpanel"]').forEach(p => p.classList.add('hidden'));
+        btn.classList.add('active');
+        btn.setAttribute('aria-selected', 'true');
+        $(tabId).classList.remove('hidden');
+        activeTab = tabId;
     });
-    document.querySelectorAll('[role="tabpanel"]').forEach(p => p.classList.add('hidden'));
-    btn.classList.add('active');
-    btn.setAttribute('aria-selected', 'true');
-    $(tabId).classList.remove('hidden');
-    activeTab = tabId;
-  });
 });
 
 // ─── Item list render ───────────────────────────────────────────────
 function renderItemList() {
-  const list = $('admin-item-list');
-  const items = currentItems
-    .filter(i => activeCatFilter === 'all' || i.category === activeCatFilter)
-    .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
+    const list = $('admin-item-list');
+    const items = currentItems
+        .filter(i => activeCatFilter === 'all' || i.category === activeCatFilter)
+        .sort((a, b) => (a.order ?? 0) - (b.order ?? 0));
 
-  if (!items.length) {
-    list.innerHTML = `<p class="text-center py-8 text-[#F5E6C0]/30 italic text-sm">
-      No hay items. Hacé click en "+ Nuevo item"</p>`;
-    return;
-  }
+    if (!items.length) {
+        list.innerHTML = `<p class="text-center py-8 text-[#F5E6C0]/30 italic text-sm">
+            No hay items. Hacé click en "+ Nuevo item"</p>`;
+        return;
+    }
 
-  list.innerHTML = items.map(item => `
-    <div class="flex items-center gap-3 rounded-xl border border-[#F5E6C0]/07
-                bg-[#F5E6C0]/04 p-3.5 hover:border-[#D4A017]/25 transition-colors group"
-         data-id="${item.id}">
-      <span class="text-[#F5E6C0]/20 cursor-grab text-lg select-none" aria-hidden="true">⠿</span>
-      <div class="flex-1 min-w-0">
-        <p class="font-display font-bold text-base text-[#FDF6E7] leading-tight">${item.name}</p>
-        <p class="text-[0.7rem] text-[#F5E6C0]/35 font-condensed uppercase tracking-wider mt-0.5">
-          ${item.category}${item.tag ? ' · ' + item.tag : ''}
-        </p>
-      </div>
-      ${item.price ? `<span class="font-condensed font-black text-sm text-[#D4A017] tabular-nums">${item.price}</span>` : ''}
-      <span class="font-condensed font-bold text-[0.65rem] uppercase tracking-wider px-2 py-0.5 rounded-full
-                   ${item.available !== false
-                     ? 'bg-green-900/30 text-green-400'
-                     : 'bg-red-900/20 text-red-400'}">
-        ${item.available !== false ? '✓ Activo' : '✗ Oculto'}
-      </span>
-      <div class="flex gap-1.5" role="group" aria-label="Acciones para ${item.name}">
-        <button onclick="openItemModal('${item.id}')"
-                class="btn-icon" aria-label="Editar ${item.name}" title="Editar">✏️</button>
-        <button onclick="toggleAvailability('${item.id}')"
-                class="btn-icon" aria-label="${item.available !== false ? 'Ocultar' : 'Mostrar'} ${item.name}" title="Mostrar/Ocultar">👁</button>
-        <button onclick="deleteItem('${item.id}')"
-                class="btn-icon hover:bg-red-900/30 hover:text-red-400 hover:border-red-500/40"
-                aria-label="Eliminar ${item.name}" title="Eliminar">🗑</button>
-      </div>
-    </div>`).join('');
+    list.innerHTML = items.map(item => `
+        <div class="flex items-center gap-3 rounded-xl border border-[#F5E6C0]/07
+                                bg-[#F5E6C0]/04 p-3.5 hover:border-[#D4A017]/25 transition-colors group"
+                  data-id="${item.id}">
+            <span class="text-[#F5E6C0]/20 cursor-grab text-lg select-none" aria-hidden="true">⠿</span>
+            <div class="flex-1 min-w-0">
+                <p class="font-display font-bold text-base text-brand-cream-light leading-tight">${item.name}</p>
+                <p class="text-[0.7rem] text-[#F5E6C0]/35 font-condensed uppercase tracking-wider mt-0.5">
+                    ${item.category}${item.tag ? ' · ' + item.tag : ''}
+                </p>
+            </div>
+            ${item.price ? `<span class="font-condensed font-black text-sm text-[#D4A017] tabular-nums">${item.price}</span>` : ''}
+            <span class="font-condensed font-bold text-[0.65rem] uppercase tracking-wider px-2 py-0.5 rounded-full
+                                      ${item.available !== false
+                                          ? 'bg-green-900/30 text-green-400'
+                                          : 'bg-red-900/20 text-red-400'}">
+                ${item.available !== false ? 'Activo' : 'Oculto'}
+            </span>
+            <div class="flex gap-1.5" role="group" aria-label="Acciones para ${item.name}">
+                <button onclick="openItemModal('${item.id}')"
+                                class="btn-icon" aria-label="Editar ${item.name}" title="Editar">Editar</button>
+                <button onclick="toggleAvailability('${item.id}')"
+                                class="btn-icon" aria-label="${item.available !== false ? 'Ocultar' : 'Mostrar'} ${item.name}" title="Mostrar/Ocultar">Ver</button>
+                <button onclick="deleteItem('${item.id}')"
+                                class="btn-icon hover:bg-red-900/30 hover:text-red-400 hover:border-red-500/40"
+                                aria-label="Eliminar ${item.name}" title="Eliminar">Borrar</button>
+            </div>
+        </div>`).join('');
 }
 
 // btn-icon style
 const style = document.createElement('style');
-style.textContent = `.btn-icon { background:transparent; border:1px solid rgba(245,230,192,0.1); color:rgba(245,230,192,0.45); width:32px; height:32px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:0.85rem; transition:all 0.15s; }
+style.textContent = `.btn-icon { background:transparent; border:1px solid rgba(245,230,192,0.1); color:rgba(245,230,192,0.6); min-width:48px; height:32px; padding:0 10px; border-radius:6px; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; font-size:0.8125rem; transition:background-color 0.15s, color 0.15s; }
 .btn-icon:hover { background:rgba(245,230,192,0.08); color: var(--color-brand-cream, #F5E6C0); }`;
 document.head.appendChild(style);
 
 // ─── Cat filter ────────────────────────────────────────────────────
 function renderCatFilter() {
-  const wrap = $('cat-filter');
-  const cats = Array.from(new Set(currentItems.map(i => i.category)));
-  const all  = ['Todas', ...cats];
-  wrap.innerHTML = all.map(c => {
-    const val   = c === 'Todas' ? 'all' : c;
-    const active = activeCatFilter === val;
-    return `<button
-      onclick="setCatFilter('${val}')"
-      class="font-condensed font-bold text-xs uppercase tracking-wider px-3 py-1.5 rounded-full border transition-colors
-             ${active
-               ? 'bg-[#D4A017] text-[#102419] border-[#D4A017]'
-               : 'bg-transparent text-[#F5E6C0]/50 border-[#F5E6C0]/15 hover:border-[#F5E6C0]/40'}"
-      aria-pressed="${active}"
-      aria-label="Filtrar por ${c}"
-    >${c}</button>`;
-  }).join('');
+    const wrap = $('cat-filter');
+    const cats = Array.from(new Set(currentItems.map(i => i.category)));
+    const all  = ['Todas', ...cats];
+    wrap.innerHTML = all.map(c => {
+        const val   = c === 'Todas' ? 'all' : c;
+        const active = activeCatFilter === val;
+        return `<button
+            onclick="setCatFilter('${val}')"
+            class="font-condensed font-bold text-sm px-3 py-1.5 rounded-full border transition-colors
+                          ${active
+                              ? 'bg-[#D4A017] text-[#102419] border-[#D4A017]'
+                              : 'bg-transparent text-[#F5E6C0]/50 border-[#F5E6C0]/15 hover:border-[#F5E6C0]/40'}"
+            aria-pressed="${active}"
+            aria-label="Filtrar por ${c}"
+        >${c}</button>`;
+    }).join('');
 }
 
 (window as any).setCatFilter = (val: string) => {
-  activeCatFilter = val;
-  renderCatFilter();
-  renderItemList();
+    activeCatFilter = val;
+    renderCatFilter();
+    renderItemList();
 };
 
 // ─── Item modal ─────────────────────────────────────────────────────
 $('btn-new-item').addEventListener('click', () => (window as any).openItemModal());
 
 (window as any).openItemModal = (id?: string) => {
-  const item = id ? currentItems.find(i => i.id === id) : null;
-  ($('modal-title')   as HTMLElement).textContent = item ? 'Editar item' : 'Nuevo item';
-  ($('item-id')       as HTMLInputElement).value  = item?.id ?? '';
-  ($('item-name')     as HTMLInputElement).value  = item?.name ?? '';
-  ($('item-price')    as HTMLInputElement).value  = item?.price ?? '';
-  ($('item-desc')     as HTMLTextAreaElement).value = item?.description ?? '';
-  ($('item-image')    as HTMLInputElement).value = item?.imageUrl ?? '';
-  ($('item-tag')      as HTMLInputElement).value  = item?.tag ?? '';
-  ($('item-featured') as HTMLInputElement).checked = !!item?.featured;
-  ($('item-available')as HTMLInputElement).checked = item ? item.available !== false : true;
+    const item = id ? currentItems.find(i => i.id === id) : null;
+    ($('modal-title')   as HTMLElement).textContent = item ? 'Editar item' : 'Nuevo item';
+    ($('item-id')       as HTMLInputElement).value  = item?.id ?? '';
+    ($('item-name')     as HTMLInputElement).value  = item?.name ?? '';
+    ($('item-price')    as HTMLInputElement).value  = item?.price ?? '';
+    ($('item-desc')     as HTMLTextAreaElement).value = item?.description ?? '';
+    ($('item-image')    as HTMLInputElement).value = item?.imageUrl ?? '';
+    ($('item-tag')      as HTMLInputElement).value  = item?.tag ?? '';
+    ($('item-featured') as HTMLInputElement).checked = !!item?.featured;
+    ($('item-available')as HTMLInputElement).checked = item ? item.available !== false : true;
 
-  updateItemImagePreview(item?.imageUrl ?? '');
-  // Poblar el select de categorías
-  const catSel = $('item-category') as HTMLSelectElement;
-  catSel.innerHTML = (currentBrand.categories ?? ['Hamburguesas', 'Extras'])
-    .map((c: string) => `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`)
-    .join('');
+    updateItemImagePreview(item?.imageUrl ?? '');
+    // Poblar el select de categorías
+    const catSel = $('item-category') as HTMLSelectElement;
+    catSel.innerHTML = (currentBrand.categories ?? ['Hamburguesas', 'Extras'])
+        .map((c: string) => `<option value="${c}" ${item?.category === c ? 'selected' : ''}>${c}</option>`)
+        .join('');
 
-  openModal();
+    openModal();
 };
 
 $('modal-cancel').addEventListener('click', closeModal);
@@ -731,128 +747,128 @@ $('item-modal').addEventListener('click', (e) => { if (e.target === $('item-moda
 document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
 
 function openModal() {
-  const modal = $('item-modal');
-  modal.classList.remove('hidden');
-  modal.classList.add('flex');
-  // Focus trap — WCAG 2.1.2
-  const firstInput = modal.querySelector<HTMLElement>('input, textarea, select, button');
-  firstInput?.focus();
+    const modal = $('item-modal');
+    modal.classList.remove('hidden');
+    modal.classList.add('flex');
+    // Focus trap — WCAG 2.1.2
+    const firstInput = modal.querySelector<HTMLElement>('input, textarea, select, button');
+    firstInput?.focus();
 }
 
 function closeModal() {
-  const modal = $('item-modal');
-  modal.classList.add('hidden');
-  modal.classList.remove('flex');
-  $('btn-new-item').focus(); // Devolver foco al botón que abrió el modal
+    const modal = $('item-modal');
+    modal.classList.add('hidden');
+    modal.classList.remove('flex');
+    $('btn-new-item').focus(); // Devolver foco al botón que abrió el modal
 }
 
 // ─── Save item ──────────────────────────────────────────────────────
 $('item-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const name = ($('item-name') as HTMLInputElement).value.trim();
-  if (!name) {
-    const errEl = $('item-name-error');
-    errEl.textContent = 'El nombre es obligatorio';
-    errEl.classList.remove('hidden');
-    ($('item-name') as HTMLInputElement).focus();
-    return;
-  }
-  $('item-name-error').classList.add('hidden');
-
-  const id  = ($('item-id') as HTMLInputElement).value;
-  const data = {
-    name,
-    price:       ($('item-price') as HTMLInputElement).value.trim(),
-    description: ($('item-desc') as HTMLTextAreaElement).value.trim(),
-    imageUrl:    ($('item-image') as HTMLInputElement).value.trim(),
-    category:    ($('item-category') as HTMLSelectElement).value,
-    tag:         ($('item-tag') as HTMLInputElement).value.trim(),
-    featured:    ($('item-featured') as HTMLInputElement).checked,
-    available:   ($('item-available') as HTMLInputElement).checked,
-    updatedAt:   serverTimestamp(),
-  };
-
-  try {
-    if (id) {
-      await updateDoc(doc(db, 'menu_items', id), data);
-      toast('Item actualizado ✓', 'success');
-    } else {
-      await addDoc(collection(db, 'menu_items'), {
-        ...data,
-        order:     currentItems.length,
-        imageUrl:  '',
-        createdAt: serverTimestamp(),
-      });
-      toast('Item creado ✓', 'success');
+    e.preventDefault();
+    const name = ($('item-name') as HTMLInputElement).value.trim();
+    if (!name) {
+        const errEl = $('item-name-error');
+        errEl.textContent = 'El nombre es obligatorio';
+        errEl.classList.remove('hidden');
+        ($('item-name') as HTMLInputElement).focus();
+        return;
     }
-    closeModal();
-    await loadItems();
-  } catch (err) {
-    toast('Error al guardar. Intentá de nuevo.', 'error');
-    console.error(err);
-  }
+    $('item-name-error').classList.add('hidden');
+
+    const id  = ($('item-id') as HTMLInputElement).value;
+    const data = {
+        name,
+        price:       ($('item-price') as HTMLInputElement).value.trim(),
+        description: ($('item-desc') as HTMLTextAreaElement).value.trim(),
+        imageUrl:    ($('item-image') as HTMLInputElement).value.trim(),
+        category:    ($('item-category') as HTMLSelectElement).value,
+        tag:         ($('item-tag') as HTMLInputElement).value.trim(),
+        featured:    ($('item-featured') as HTMLInputElement).checked,
+        available:   ($('item-available') as HTMLInputElement).checked,
+        updatedAt:   serverTimestamp(),
+    };
+
+    try {
+        if (id) {
+            await updateDoc(doc(db, 'menu_items', id), data);
+            toast('Item actualizado', 'success');
+        } else {
+            await addDoc(collection(db, 'menu_items'), {
+                ...data,
+                order:     currentItems.length,
+                imageUrl:  '',
+                createdAt: serverTimestamp(),
+            });
+            toast('Item creado', 'success');
+        }
+        closeModal();
+        await loadItems();
+    } catch (err) {
+        toast('Error al guardar. Intentá de nuevo.', 'error');
+        console.error(err);
+    }
 });
 
 // ─── Toggle availability ────────────────────────────────────────────
 (window as any).toggleAvailability = async (id: string) => {
-  const item = currentItems.find(i => i.id === id);
-  if (!item) return;
-  const available = item.available === false ? true : false;
-  await updateDoc(doc(db, 'menu_items', id), { available, updatedAt: serverTimestamp() });
-  toast(available ? '✓ Item visible en el menú' : '✓ Item oculto del menú', 'success');
-  await loadItems();
+    const item = currentItems.find(i => i.id === id);
+    if (!item) return;
+    const available = item.available === false ? true : false;
+    await updateDoc(doc(db, 'menu_items', id), { available, updatedAt: serverTimestamp() });
+    toast(available ? 'Item visible en el menú' : 'Item oculto del menú', 'success');
+    await loadItems();
 };
 
 // ─── Delete item ────────────────────────────────────────────────────
 (window as any).deleteItem = async (id: string) => {
-  const item = currentItems.find(i => i.id === id);
-  if (!confirm(`¿Eliminar "${item?.name}" del menú?`)) return;
-  await deleteDoc(doc(db, 'menu_items', id));
-  toast('Item eliminado', 'success');
-  await loadItems();
+    const item = currentItems.find(i => i.id === id);
+    if (!confirm(`¿Eliminar "${item?.name}" del menú?`)) return;
+    await deleteDoc(doc(db, 'menu_items', id));
+    toast('Item eliminado', 'success');
+    await loadItems();
 };
 
 // ─── Brand form ─────────────────────────────────────────────────────
 function populateBrandForm() {
-  const b = currentBrand;
-  ($('brand-name')       as HTMLInputElement).value = b.name ?? '';
-  ($('brand-sub')        as HTMLInputElement).value = b.subName ?? '';
-  ($('brand-slogan')     as HTMLInputElement).value = b.slogan ?? '';
-  ($('brand-address')    as HTMLInputElement).value = b.address ?? '';
-  ($('brand-instagram')  as HTMLInputElement).value = b.instagram ?? '';
-  ($('brand-wsp-number') as HTMLInputElement).value = b.whatsappNumber ?? '';
-  ($('brand-wsp-msg')    as HTMLInputElement).value = b.whatsappMessage ?? '';
-  ($('brand-categories') as HTMLInputElement).value = (b.categories ?? []).join(', ');
+    const b = currentBrand;
+    ($('brand-name')       as HTMLInputElement).value = b.name ?? '';
+    ($('brand-sub')        as HTMLInputElement).value = b.subName ?? '';
+    ($('brand-slogan')     as HTMLInputElement).value = b.slogan ?? '';
+    ($('brand-address')    as HTMLInputElement).value = b.address ?? '';
+    ($('brand-instagram')  as HTMLInputElement).value = b.instagram ?? '';
+    ($('brand-wsp-number') as HTMLInputElement).value = b.whatsappNumber ?? '';
+    ($('brand-wsp-msg')    as HTMLInputElement).value = b.whatsappMessage ?? '';
+    ($('brand-categories') as HTMLInputElement).value = (b.categories ?? []).join(', ');
 
-  if (b.logoUrl) {
-    $('logo-preview-wrap').innerHTML = `
-      <img src="${b.logoUrl}" alt="Logo actual" width="96" height="96"
-           class="mx-auto mb-3 h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
-      <p class="font-condensed font-bold text-sm text-[#D4A017]">Cambiar logo</p>
-      <p class="text-xs text-[#F5E6C0]/35 mt-1">PNG, JPG, WEBP</p>`;
-  }
+    if (b.logoUrl) {
+        $('logo-preview-wrap').innerHTML = `
+            <img src="${b.logoUrl}" alt="Logo actual" width="96" height="96"
+                      class="mx-auto mb-3 h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
+            <p class="font-condensed font-bold text-sm text-[#D4A017]">Cambiar logo</p>
+            <p class="text-xs text-[#F5E6C0]/35 mt-1">PNG, JPG, WEBP</p>`;
+    }
 }
 
 $('brand-form').addEventListener('submit', async (e) => {
-  e.preventDefault();
-  const cats = ($('brand-categories') as HTMLInputElement).value
-    .split(',').map(s => s.trim()).filter(Boolean);
+    e.preventDefault();
+    const cats = ($('brand-categories') as HTMLInputElement).value
+        .split(',').map(s => s.trim()).filter(Boolean);
 
-  const brandData = {
-    name:            ($('brand-name')       as HTMLInputElement).value.trim(),
-    subName:         ($('brand-sub')        as HTMLInputElement).value.trim(),
-    slogan:          ($('brand-slogan')     as HTMLInputElement).value.trim(),
-    address:         ($('brand-address')    as HTMLInputElement).value.trim(),
-    instagram:       ($('brand-instagram')  as HTMLInputElement).value.trim(),
-    whatsappNumber:  ($('brand-wsp-number') as HTMLInputElement).value.trim(),
-    whatsappMessage: ($('brand-wsp-msg')    as HTMLInputElement).value.trim(),
-    categories:      cats.length ? cats : ['Hamburguesas'],
-    updatedAt:       serverTimestamp(),
-  };
+    const brandData = {
+        name:            ($('brand-name')       as HTMLInputElement).value.trim(),
+        subName:         ($('brand-sub')        as HTMLInputElement).value.trim(),
+        slogan:          ($('brand-slogan')     as HTMLInputElement).value.trim(),
+        address:         ($('brand-address')    as HTMLInputElement).value.trim(),
+        instagram:       ($('brand-instagram')  as HTMLInputElement).value.trim(),
+        whatsappNumber:  ($('brand-wsp-number') as HTMLInputElement).value.trim(),
+        whatsappMessage: ($('brand-wsp-msg')    as HTMLInputElement).value.trim(),
+        categories:      cats.length ? cats : ['Hamburguesas'],
+        updatedAt:       serverTimestamp(),
+    };
 
-  await setDoc(doc(db, 'config/brand'), { ...currentBrand, ...brandData }, { merge: true });
-  toast('Marca guardada ✓', 'success');
-  await loadBrand();
+    await setDoc(doc(db, 'config/brand'), { ...currentBrand, ...brandData }, { merge: true });
+    toast('Marca guardada', 'success');
+    await loadBrand();
 });
 
 // Logo upload
@@ -861,170 +877,170 @@ const logoInput = $('logo-file') as HTMLInputElement;
 
 logoArea.addEventListener('click', () => logoInput.click());
 logoArea.addEventListener('keydown', (e: any) => {
-  if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); logoInput.click(); }
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); logoInput.click(); }
 });
 
 logoInput.addEventListener('change', async () => {
-  const file = logoInput.files?.[0];
-  if (!file) return;
+    const file = logoInput.files?.[0];
+    if (!file) return;
 
-  // Mostrar preview local inmediato
-  const reader = new FileReader();
-  reader.onload = (ev) => {
-    $('logo-preview-wrap').innerHTML = `
-      <img src="${ev.target?.result}" alt="Preview del nuevo logo"
-           class="mx-auto mb-3 h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
-      <p class="text-xs text-[#F5E6C0]/50">Subiendo…</p>`;
-  };
-  reader.readAsDataURL(file);
+    // Mostrar preview local inmediato
+    const reader = new FileReader();
+    reader.onload = (ev) => {
+        $('logo-preview-wrap').innerHTML = `
+            <img src="${ev.target?.result}" alt="Preview del nuevo logo"
+                      class="mx-auto mb-3 h-24 w-24 rounded-full object-cover border-2 border-[#D4A017]" />
+            <p class="text-xs text-[#F5E6C0]/50">Subiendo…</p>`;
+    };
+    reader.readAsDataURL(file);
 
-  try {
-    const { getStorage, ref, uploadBytes, getDownloadURL } = await import('firebase/storage');
-    const storage  = getStorage(firebaseApp);
-    const logoRef  = ref(storage, `brand/logo.${file.name.split('.').pop()}`);
-    const snapshot = await uploadBytes(logoRef, file);
-    const url      = await getDownloadURL(snapshot.ref);
+    try {
+        const { getStorage, ref, uploadBytes, getDownloadURL } = await import('firebase/storage');
+        const storage  = getStorage(firebaseApp);
+        const logoRef  = ref(storage, `brand/logo.${file.name.split('.').pop()}`);
+        const snapshot = await uploadBytes(logoRef, file);
+        const url      = await getDownloadURL(snapshot.ref);
 
-    await setDoc(doc(db, 'config/brand'), { logoUrl: url, updatedAt: serverTimestamp() }, { merge: true });
-    currentBrand.logoUrl = url;
-    toast('Logo actualizado ✓', 'success');
-  } catch (err) {
-    toast('Error al subir el logo', 'error');
-    console.error(err);
-  }
+        await setDoc(doc(db, 'config/brand'), { logoUrl: url, updatedAt: serverTimestamp() }, { merge: true });
+        currentBrand.logoUrl = url;
+        toast('Logo actualizado', 'success');
+    } catch (err) {
+        toast('Error al subir el logo', 'error');
+        console.error(err);
+    }
 });
 
 // ─── Export / Import ────────────────────────────────────────────────
 $('btn-export').addEventListener('click', () => {
-  const data = { brand: currentBrand, items: currentItems };
-  const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
-  const a    = Object.assign(document.createElement('a'), {
-    href: URL.createObjectURL(blob), download: 'rubis-backup.json'
-  });
-  a.click();
-  URL.revokeObjectURL(a.href);
-  toast('Backup exportado ✓', 'success');
+    const data = { brand: currentBrand, items: currentItems };
+    const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+    const a    = Object.assign(document.createElement('a'), {
+        href: URL.createObjectURL(blob), download: 'rubis-backup.json'
+    });
+    a.click();
+    URL.revokeObjectURL(a.href);
+    toast('Backup exportado', 'success');
 });
 
 $('import-file').addEventListener('change', async (e: any) => {
-  const file = e.target.files?.[0];
-  if (!file) return;
-  try {
-    const text = await file.text();
-    const data = JSON.parse(text);
-    if (!data.items || !data.brand) throw new Error('Formato inválido');
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+        const text = await file.text();
+        const data = JSON.parse(text);
+        if (!data.items || !data.brand) throw new Error('Formato inválido');
 
-    const batch = writeBatch(db);
-    data.items.forEach((item: any) => {
-      const { id, ...rest } = item;
-      batch.set(doc(db, 'menu_items', id), rest);
-    });
-    batch.set(doc(db, 'config/brand'), data.brand, { merge: true });
-    await batch.commit();
+        const batch = writeBatch(db);
+        data.items.forEach((item: any) => {
+            const { id, ...rest } = item;
+            batch.set(doc(db, 'menu_items', id), rest);
+        });
+        batch.set(doc(db, 'config/brand'), data.brand, { merge: true });
+        await batch.commit();
 
-    toast('Datos importados ✓', 'success');
-    await loadData();
-  } catch {
-    toast('Archivo inválido', 'error');
-  }
+        toast('Datos importados', 'success');
+        await loadData();
+    } catch {
+        toast('Archivo inválido', 'error');
+    }
 });
 
 // ─── Toast ──────────────────────────────────────────────────────────
 let toastTimer: ReturnType<typeof setTimeout>;
 function toast(msg: string, type: 'success' | 'error' | '' = '') {
-  const el = $('toast');
-  el.textContent = msg;
-  el.className = [
-    'fixed bottom-5 right-5 z-[9999] rounded-xl border px-5 py-3.5 text-sm shadow-lg max-w-xs',
-    'transition-transform duration-300',
-    type === 'success' ? 'border-green-500/30 bg-[#1B3A2D] text-[#F5E6C0] border-l-4 border-l-green-400' : '',
-    type === 'error'   ? 'border-red-500/30   bg-[#1B0A0A] text-[#F5E6C0] border-l-4 border-l-red-400'   : '',
-    !type              ? 'border-[#D4A017]/30 bg-[#1B3A2D] text-[#F5E6C0] border-l-4 border-l-[#D4A017]' : '',
-    'translate-x-0',
-  ].filter(Boolean).join(' ');
-  clearTimeout(toastTimer);
-  toastTimer = setTimeout(() => { el.classList.add('translate-x-[130%]'); }, 3000);
+    const el = $('toast');
+    el.textContent = msg;
+    el.className = [
+        'fixed bottom-5 right-5 z-[9999] rounded-xl border px-5 py-3.5 text-sm shadow-lg max-w-xs',
+        'transition-transform duration-300',
+        type === 'success' ? 'border-green-500/30 bg-[#1B3A2D] text-[#F5E6C0] border-l-4 border-l-green-400' : '',
+        type === 'error'   ? 'border-red-500/30   bg-[#1B0A0A] text-[#F5E6C0] border-l-4 border-l-red-400'   : '',
+        !type              ? 'border-[#D4A017]/30 bg-[#1B3A2D] text-[#F5E6C0] border-l-4 border-l-[#D4A017]' : '',
+        'translate-x-0',
+    ].filter(Boolean).join(' ');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.classList.add('translate-x-[130%]'); }, 3000);
 }
 
 // ─── Defaults ───────────────────────────────────────────────────────
 function getDefaultBrand() {
-  return {
-    name: 'RUBIS', subName: 'Hamburguesas',
-    slogan: 'Smash Burgers · 100% Casero',
-    address: 'Paso de Uspallata 2405, Grand Bourg',
-    instagram: 'rubis.burger',
-    whatsappNumber: '5491154797171',
-    whatsappMessage: 'Hola! Quiero hacer un pedido 🍔',
-    logoUrl: '', categories: ['Hamburguesas', 'Extras'],
-  };
+    return {
+        name: 'RUBIS', subName: 'Hamburguesas',
+        slogan: 'Smash Burgers · 100% Casero',
+        address: 'Paso de Uspallata 2405, Grand Bourg',
+        instagram: 'rubis.burger',
+        whatsappNumber: '5491154797171',
+        whatsappMessage: 'Hola! Quiero hacer un pedido',
+        logoUrl: '', categories: ['Hamburguesas', 'Extras'],
+    };
 }
 
 $('item-image').addEventListener('input', (e) => {
-  updateItemImagePreview((e.target as HTMLInputElement).value);
+    updateItemImagePreview((e.target as HTMLInputElement).value);
 });
 
 function updateItemImagePreview(url: string) {
-  const preview = $('item-image-preview');
-  const img     = $('item-image-img') as HTMLImageElement;
-  if (url) {
-    img.src = url;
-    preview.classList.remove('hidden');
-  } else {
-    preview.classList.add('hidden');
-  }
+    const preview = $('item-image-preview');
+    const img     = $('item-image-img') as HTMLImageElement;
+    if (url) {
+        img.src = url;
+        preview.classList.remove('hidden');
+    } else {
+        preview.classList.add('hidden');
+    }
 }
 
-// ── Media ───────────────────────────────────────────────────────────
+// Media ───────────────────────────────────────────────────────────
 async function loadMedia() {
-  const keys = ['logo', 'social', 'decorative'] as const;
-  for (const key of keys) {
-    const snap = await getDoc(doc(db, 'media', key));
-    if (!snap.exists()) continue;
-    const data = snap.data();
-    const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
-    ($(`${prefix}-url`)  as HTMLInputElement).value = data['url']  ?? '';
-    ($(`${prefix}-alt`)  as HTMLInputElement).value = data['alt']  ?? '';
-    if (key === 'decorative') {
-      ($('media-deco-active') as HTMLInputElement).checked = data['active'] ?? false;
+    const keys = ['logo', 'social', 'decorative'] as const;
+    for (const key of keys) {
+        const snap = await getDoc(doc(db, 'media', key));
+        if (!snap.exists()) continue;
+        const data = snap.data();
+        const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+        ($(`${prefix}-url`)  as HTMLInputElement).value = data['url']  ?? '';
+        ($(`${prefix}-alt`)  as HTMLInputElement).value = data['alt']  ?? '';
+        if (key === 'decorative') {
+            ($('media-deco-active') as HTMLInputElement).checked = data['active'] ?? false;
+        }
+        updateMediaPreview(key, data['url'] ?? '');
     }
-    updateMediaPreview(key, data['url'] ?? '');
-  }
 }
 
 function updateMediaPreview(key: string, url: string) {
-  const prefix  = key === 'decorative' ? 'media-deco' : `media-${key}`;
-  const preview = $(`${prefix}-preview`);
-  const img     = $(`${prefix}-img`) as HTMLImageElement;
-  if (url) {
-    img.src = url;
-    img.alt = ($(`${prefix}-alt`) as HTMLInputElement).value;
-    preview.classList.remove('hidden');
-  } else {
-    preview.classList.add('hidden');
-  }
+    const prefix  = key === 'decorative' ? 'media-deco' : `media-${key}`;
+    const preview = $(`${prefix}-preview`);
+    const img     = $(`${prefix}-img`) as HTMLImageElement;
+    if (url) {
+        img.src = url;
+        img.alt = ($(`${prefix}-alt`) as HTMLInputElement).value;
+        preview.classList.remove('hidden');
+    } else {
+        preview.classList.add('hidden');
+    }
 }
 
 (window as any).saveMedia = async (key: string) => {
-  const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
-  const url    = ($(`${prefix}-url`)  as HTMLInputElement).value.trim();
-  const alt    = ($(`${prefix}-alt`)  as HTMLInputElement).value.trim();
-  const active = key === 'decorative'
-    ? ($('media-deco-active') as HTMLInputElement).checked
-    : true;
+    const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+    const url    = ($(`${prefix}-url`)  as HTMLInputElement).value.trim();
+    const alt    = ($(`${prefix}-alt`)  as HTMLInputElement).value.trim();
+    const active = key === 'decorative'
+        ? ($('media-deco-active') as HTMLInputElement).checked
+        : true;
 
-  await setDoc(doc(db, 'media', key), {
-    url, alt, active, updatedAt: serverTimestamp()
-  }, { merge: true });
+    await setDoc(doc(db, 'media', key), {
+        url, alt, active, updatedAt: serverTimestamp()
+    }, { merge: true });
 
-  updateMediaPreview(key, url);
-  toast(`${key === 'logo' ? 'Logo' : key === 'social' ? 'Imagen social' : 'Imagen decorativa'} guardada ✓`, 'success');
+    updateMediaPreview(key, url);
+    toast(`${key === 'logo' ? 'Logo' : key === 'social' ? 'Imagen social' : 'Imagen decorativa'} guardada`, 'success');
 };
 
 // Input url → actualizar preview en tiempo real
 ['logo', 'social', 'decorative'].forEach(key => {
-  const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
-  $(`${prefix}-url`).addEventListener('input', (e) => {
-    updateMediaPreview(key, (e.target as HTMLInputElement).value);
-  });
+    const prefix = key === 'decorative' ? 'media-deco' : `media-${key}`;
+    $(`${prefix}-url`).addEventListener('input', (e) => {
+        updateMediaPreview(key, (e.target as HTMLInputElement).value);
+    });
 });
 </script>

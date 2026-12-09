@@ -16,18 +16,18 @@ import { adminDb, COLLECTIONS } from '@infra/firebase/admin';
 import { MenuItem }             from '@core/entities/MenuItem';
 import { Brand, DEFAULT_BRAND } from '@core/entities/Brand';
 
-// ── Fetch datos en build time ──────────────────────────────────────
+// Fetch datos en build time
 // Menú
 const menuSnap = await adminDb.collection(COLLECTIONS.MENU).get();
 const allItems = menuSnap.docs.map(d =>
-  MenuItem.fromFirestore(d.id, d.data() as Record<string, unknown>)
+    MenuItem.fromFirestore(d.id, d.data() as Record<string, unknown>)
 );
 
 // Brand
 const brandSnap = await adminDb.doc('config/brand').get();
 const brand = brandSnap.exists
-  ? Brand.fromFirestore(brandSnap.data() as Record<string, unknown>)
-  : Brand.create(DEFAULT_BRAND);
+    ? Brand.fromFirestore(brandSnap.data() as Record<string, unknown>)
+    : Brand.create(DEFAULT_BRAND);
 
 // Agrupar por categoría (solo items disponibles)
 const availableItems = allItems.filter(i => i.available);
@@ -36,78 +36,77 @@ const availableItems = allItems.filter(i => i.available);
 import type { MenuByCategory } from '@core/use-cases/GetMenuUseCase';
 
 const menuByCategory: MenuByCategory[] = brand.categories
-  .map(cat => ({
-    category: cat,
-    items: availableItems
-      .filter(i => i.category === cat)
-      .sort((a, b) => a.order - b.order),
-  }))
-  .filter(section => section.items.length > 0);
+    .map(cat => ({
+        category: cat,
+        items: availableItems
+            .filter(i => i.category === cat)
+            .sort((a, b) => a.order - b.order),
+    }))
+    .filter(section => section.items.length > 0);
 
 const mediaSnap = await adminDb.collection('media').get();
-const mediaMap  = Object.fromEntries(mediaSnap.docs.map(d => [d.id, d.data()]));
+const mediaMap  = Object.fromEntries(mediaSnap.docs.map(d => [d.id, d.data()])) as Record<string, { url: string; alt: string; active: boolean }>;
 const socialImg = mediaMap['social']?.url ?? '/images/Social.webp';
 const logoImg   = mediaMap['logo']?.url   ?? '/images/rubis.webp';
 
-// ── SEO ───────────────────────────────────────────────────────────
+// SEO
 const description = `${brand.name} - ${brand.slogan}. ${brand.address}. Pedidos por WhatsApp.`;
 ---
 
 <BaseLayout
-  title={`${brand.name} | ${brand.slogan}`}
-  description={description}
-  image={socialImg}
-  restaurant={{
-    name:          brand.name + ' ' + brand.subName,
-    address:       brand.address,
-    telephone:     brand.whatsappNumber,
-    instagram:     brand.instagram,
-    servesCuisine: 'Hamburguesas, Smash Burgers',
-  }}
+    title={`${brand.name} | ${brand.slogan}`}
+    description={description}
+    image={socialImg}
+    restaurant={{
+        name:          brand.name + ' ' + brand.subName,
+        address:       brand.address,
+        telephone:     brand.whatsappNumber,
+        instagram:     brand.instagram,
+        servesCuisine: 'Hamburguesas, Smash Burgers',
+    }}
 >
-  <!-- Hero -->
-  <HeroSection brand={brand} logoUrl={logoImg} />
+    <!-- Hero -->
+    <HeroSection brand={brand} logoUrl={logoImg} />
 
-  <!-- Menú -->
-  <div class="mx-auto max-w-4xl px-4 sm:px-6 py-16">
+    <!-- Menú -->
+    <div id="menu" class="mx-auto max-w-4xl px-4 py-24 sm:px-6 md:py-32">
 
-    <!-- Encabezado de sección — WCAG 1.3.1 -->
-    <div class="text-center mb-12">
-      <p class="font-condensed font-bold text-xs uppercase tracking-[0.4em] text-[#D4A017] mb-2"
-         aria-hidden="true">
-        Nuestro menú
-      </p>
-      <h2 class="font-display font-black text-[clamp(2rem,8vw,3.5rem)] text-[#FDF6E7] leading-tight">
-        Elegí tu combo
-      </h2>
+        <!-- Encabezado de sección — WCAG 1.3.1 -->
+        <div class="mb-12 text-center">
+            <h2 class="font-display font-black leading-[1.05] tracking-[-0.02em] text-[clamp(2.25rem,7vw,3.75rem)] text-brand-cream-light">
+                Elegí tu combo
+            </h2>
+            <p class="mx-auto mt-4 max-w-xl text-base text-brand-cream/70 md:text-lg">
+                Smash burgers hechos al momento en Grand Bourg. Pedí por WhatsApp.
+            </p>
+        </div>
+
+        <!-- Categorías -->
+        <!-- Estado vacío accesible -->
+        {menuByCategory.length > 0 ? (
+            menuByCategory.map(section => (
+                <CategorySection section={section} />
+            ))
+        ) : (
+            <div
+                class="py-16 text-center"
+                role="status"
+                aria-live="polite"
+                aria-label="El menú está siendo preparado"
+            >
+                <p class="text-[#F5E6C0]/40 font-condensed text-lg uppercase tracking-widest">
+                    Menú en preparación…
+                </p>
+                <p class="text-[#F5E6C0]/25 text-sm mt-2">
+                    Seguinos en Instagram para novedades
+                </p>
+            </div>
+        )}
+
+        <!-- CTA WhatsApp -->
+        <OrderStrip brand={brand} />
     </div>
 
-    <!-- Categorías -->
-    {menuByCategory.length > 0 ? (
-      menuByCategory.map(section => (
-        <CategorySection section={section} />
-      ))
-    ) : (
-      <!-- Estado vacío accesible -->
-      <div
-        class="py-16 text-center"
-        role="status"
-        aria-live="polite"
-        aria-label="El menú está siendo preparado"
-      >
-        <p class="text-[#F5E6C0]/40 font-condensed text-lg uppercase tracking-widest">
-          Menú en preparación…
-        </p>
-        <p class="text-[#F5E6C0]/25 text-sm mt-2">
-          Seguinos en Instagram para novedades
-        </p>
-      </div>
-    )}
-
-    <!-- CTA WhatsApp -->
-    <OrderStrip brand={brand} />
-  </div>
-
-  <!-- Footer -->
-  <SiteFooter brand={brand} decorative={mediaMap['decorative']} />
+    <!-- Footer -->
+    <SiteFooter brand={brand} decorative={mediaMap['decorative']} />
 </BaseLayout>

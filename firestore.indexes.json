@@ -1,22 +1,22 @@
 {
-  "indexes": [
-    {
-      "collectionGroup": "menu_items",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "available", "order": "ASCENDING" },
-        { "fieldPath": "order",     "order": "ASCENDING" }
-      ]
-    },
-    {
-      "collectionGroup": "menu_items",
-      "queryScope": "COLLECTION",
-      "fields": [
-        { "fieldPath": "category",  "order": "ASCENDING" },
-        { "fieldPath": "available", "order": "ASCENDING" },
-        { "fieldPath": "order",     "order": "ASCENDING" }
-      ]
-    }
-  ],
-  "fieldOverrides": []
+    "indexes": [
+        {
+            "collectionGroup": "menu_items",
+            "queryScope": "COLLECTION",
+            "fields": [
+                { "fieldPath": "available", "order": "ASCENDING" },
+                { "fieldPath": "order",     "order": "ASCENDING" }
+            ]
+        },
+        {
+            "collectionGroup": "menu_items",
+            "queryScope": "COLLECTION",
+            "fields": [
+                { "fieldPath": "category",  "order": "ASCENDING" },
+                { "fieldPath": "available", "order": "ASCENDING" },
+                { "fieldPath": "order",     "order": "ASCENDING" }
+            ]
+        }
+    ],
+    "fieldOverrides": []
 }
