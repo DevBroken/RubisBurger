@@ -15,7 +15,7 @@ export default defineConfig({
     },
 
     // SEO: sitemap y canonical base URL
-    site: 'https://rubisburger.vercel.app', // ← cambiá esto cuando tengas dominio
+    site: 'https://rubis-burger.vercel.app',
 
     // Compresión y optimización de imágenes
     image: {
